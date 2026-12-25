@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/grant-preview-route.mjs",
+    "build": "vite build && node scripts/spa-routes.mjs",
     "cname": "echo https://dssg-nyc.github.io > ./dist/CNAME",
     "deploy": "gh-pages -d dist",
     "preview": "vite preview",
