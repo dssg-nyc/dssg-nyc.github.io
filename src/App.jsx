@@ -1,5 +1,10 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
+import './components/GrantNeon.css';
+import { GRANT_PATH } from './components/grantPath';
+import GrantHome from './components/GrantHome';
+import GrantApplication from './components/GrantApplication';
+import GrantPastProjects from './components/GrantPastProjects';
 import Header from './components/Header';
 import Home from './components/Home';
 import Projects from './components/Projects';
@@ -18,13 +23,19 @@ import PrivacyPolicy from './components/legal/PrivacyPolicy';
 import CookiePolicy from './components/legal/CookiePolicy';
 import AiPolicy from './components/legal/AiPolicy';
 
+const grantPreview = import.meta.env.VITE_GRANT_REVIEW_MODE === 'true';
+
 function App() {
+  const { pathname, search, hash } = useLocation();
+  const themed = grantPreview && /^\/(?:(?:nonprofit-technology-grant|apply|past-projects)\/?)?$/.test(pathname);
   return (
-      <div className="App">
+      <div className={themed ? 'App neon-grant' : 'App'}>
         <ScrollToTop />
-        <Header />
+        <Header grantPreview={grantPreview} />
         <Routes>
-          <Route path="/" element={
+          <Route path="/" element={grantPreview ? (
+            <Navigate to={{ pathname: GRANT_PATH, search, hash }} replace />
+          ) : (
             <>
               <Seo
                 title="NYC x DSSG - Data Science for Social Good"
@@ -37,7 +48,18 @@ function App() {
               <Writing />
               <Book />
             </>
-          } />
+          )} />
+          {grantPreview && <Route path={GRANT_PATH} element={
+            <>
+              <GrantHome />
+              <Projects grantPreview />
+              <Writing />
+              <Book />
+            </>
+          } />}
+          {grantPreview && <Route path="/apply" element={<GrantApplication />} />}
+          {grantPreview && <Route path="/past-projects" element={<GrantPastProjects />} />}
+          {grantPreview && <Route path="/impact-stories" element={<Writing />} />}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/diplomats" element={<ExternalRedirect to="https://www.datadiplomats.org" />} />
@@ -47,7 +69,7 @@ function App() {
           <Route path="/cookies" element={<CookiePolicy />} />
           <Route path="/ai-policy" element={<AiPolicy />} />
         </Routes>
-        <Footer />
+        <Footer grantPage={themed} />
         <CookieConsent />
       </div>
   );
