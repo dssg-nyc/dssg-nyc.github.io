@@ -2,13 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Seo from './Seo';
 import { NeonScene } from './GrantHomeMotion';
-import { deliverables, limits, organizationTypes, validateApplication } from './grantApplicationFields';
+import { dataSources, deliverables, limits, organizationTypes, validateApplication } from './grantApplicationFields';
 import { applicationFormData, applicationSteps, questionCount } from './grantApplicationSteps';
 import { GRANT_PATH, RECAPTCHA_SITE_KEY } from './grantPath';
 import Recaptcha from './Recaptcha';
 import { postWebToLead, webToLeadEntries } from './webToLead';
 import webToLead from '../data/webToLead.json';
 import './GrantApplication.css';
+
+const radioOptions = { organizationType: organizationTypes, dataSource: dataSources };
 
 function GrantApplication() {
   const [params] = useSearchParams();
@@ -129,9 +131,9 @@ function GrantApplication() {
       <div className="apply-choices" role="group" aria-labelledby="apply-question" aria-describedby={describe}>
         {deliverables.map((item) => <label className="apply-choice" key={item}><input name={step.id} type="checkbox" value={item} checked={answers.deliverables?.includes(item) ?? false} onChange={(event) => toggleDeliverable(item, event.target.checked)} /><span>{item}</span></label>)}
       </div>
-    ) : step.type === 'organizationType' ? (
+    ) : radioOptions[step.type] ? (
       <div className="apply-choices apply-choices-stacked" role="radiogroup" aria-required="true" aria-labelledby="apply-question" aria-describedby={describe}>
-        {organizationTypes.map((item) => <label className="apply-choice" key={item}><input name={step.id} type="radio" value={item} checked={answers[step.id] === item} onChange={() => update(step.id, item)} /><span>{item}</span></label>)}
+        {radioOptions[step.type].map((item) => <label className="apply-choice" key={item}><input name={step.id} type="radio" value={item} checked={answers[step.id] === item} onChange={() => update(step.id, item)} /><span>{item}</span></label>)}
       </div>
     ) : step.type === 'textarea' ? (
       <textarea {...props} rows="4" placeholder="Type your answer" value={answers[step.id] ?? ''} onChange={(event) => update(step.id, event.target.value)} />
