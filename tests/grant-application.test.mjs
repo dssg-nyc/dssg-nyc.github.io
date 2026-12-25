@@ -8,7 +8,7 @@ const example = () => {
     contactName: 'Demo Person', contactEmail: 'demo@example.org', organization: 'Example Charity',
     website: 'https://example.org', location: 'Ohio', organizationType: 'Fiscally sponsored project',
     requirements: 'Aggregate program dashboard', timeline: 'Flexible', collaborators: 'Program lead',
-    communities: 'Regional participants',
+    communities: 'Regional participants', dataSource: 'Not sure yet',
   })) data.set(name, value);
   data.append('deliverables', 'Dashboard');
   return data;
@@ -26,8 +26,9 @@ test('reports required fields and rejects unsupported applicant types, choices, 
   data.set('deliverables', 'Unsupported');
   data.set('website', 'ftp://example.org');
   data.set('contactEmail', 'not-an-email');
+  data.set('dataSource', 'Other data');
   const { errors } = validateApplication(data);
-  assert.deepEqual(Object.keys(errors).sort(), ['communities','contactEmail','deliverables','organizationType','website']);
+  assert.deepEqual(Object.keys(errors).sort(), ['communities','contactEmail','dataSource','deliverables','organizationType','website']);
 });
 
 test('requires a description for Other and ignores a stale description when deselected', () => {
@@ -40,16 +41,16 @@ test('requires a description for Other and ignores a stale description when dese
   assert.equal(validateApplication(data).payload.otherDeliverable, '');
 });
 
-test('orders fifteen questions and inserts Other only as a separate conditional follow-up', async () => {
+test('orders sixteen questions and inserts Other only as a separate conditional follow-up', async () => {
   const { applicationSteps, applicationFormData, questionCount } = await import('../src/components/grantApplicationSteps.js');
   const ordinary = applicationSteps({ deliverables: ['Dashboard'] });
   const followed = applicationSteps({ deliverables: ['Dashboard', 'Other'] });
-  assert.equal(questionCount, 15);
-  assert.equal(ordinary.length, 15);
-  assert.equal(followed.length, 16);
-  assert.equal(new Set(followed.map(({ id }) => id)).size, 16);
+  assert.equal(questionCount, 16);
+  assert.equal(ordinary.length, 16);
+  assert.equal(followed.length, 17);
+  assert.equal(new Set(followed.map(({ id }) => id)).size, 17);
   const choice = followed.findIndex(({ id }) => id === 'deliverables');
-  assert.deepEqual(followed.slice(choice, choice + 3).map(({ id, number }) => [id, number]), [['deliverables', 10], ['otherDeliverable', 10], ['timeline', 11]]);
+  assert.deepEqual(followed.slice(choice, choice + 3).map(({ id, number }) => [id, number]), [['deliverables', 10], ['otherDeliverable', 10], ['dataSource', 11]]);
   assert.deepEqual(ordinary.filter(({ optional }) => optional).map(({ id }) => id), ['contactTitle', 'ein', 'references', 'staffHandoff']);
   assert.deepEqual(applicationFormData({ deliverables: ['Dashboard', 'Other'] }).getAll('deliverables'), ['Dashboard', 'Other']);
 });

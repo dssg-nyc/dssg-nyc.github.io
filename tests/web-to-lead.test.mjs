@@ -8,7 +8,7 @@ const payload = {
   contactName: 'Sam Example', contactEmail: 'sam@example.org', organization: 'Example Fund', contactTitle: 'Director',
   website: 'https://example.org', location: 'Ohio', organizationType: '501(c)(3) public charity', ein: '12-3456789',
   requirements: 'A reporting dashboard.', deliverables: ['Dashboard', 'Other'], otherDeliverable: 'A form',
-  timeline: 'Flexible', references: 'https://example.org/r', collaborators: 'Program team', communities: 'Residents', staffHandoff: 'Program lead',
+  dataSource: 'Both', timeline: 'Flexible', references: 'https://example.org/r', collaborators: 'Program team', communities: 'Residents', staffHandoff: 'Program lead',
 };
 
 test('posts every answer under a Web-to-Lead name', () => {
