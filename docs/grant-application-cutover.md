@@ -1,10 +1,15 @@
-# Grant site: what is live and what is left
+# Grant application: Salesforce Web-to-Lead
 
-The grant page is the homepage. Every Apply button (and `/apply`) goes to the existing Google Form "Request for Pro Bono Service & Registration". The built-in application form (`GrantApplication.jsx`) is kept but not routed, because it does not save anything yet.
+`/apply` posts to Salesforce Web-to-Lead. Field IDs and the org ID are in `src/data/webToLead.json`. While `recaptchaSiteKey` is empty, every Apply button goes to the existing Google Form instead.
 
-## Before routing the built-in form
+## Before merging
 
-1. Save each application to a Salesforce Lead (Web-to-Lead or a server-side route). Do not put Salesforce credentials in the public website bundle.
-2. Send the approved receipt and staff alert emails only after a Lead is saved.
-3. Test a real submission end to end, including failure and retry behavior, and confirm the privacy notice.
-4. Remove the review-mode copy in `GrantApplication.jsx` and point Apply at `/apply`.
+1. Create a reCAPTCHA v2 checkbox key for nyc-dssg.org.
+2. In Salesforce, save the key pair under the name `nyc_dssg_org` (Web-to-Lead reCAPTCHA API Key Pairs).
+3. Put the site key (public) in `recaptchaSiteKey`. The secret key stays in Salesforce only.
+
+## Right after merging
+
+Send one labeled test application from the live site, check every field on the Lead, then delete it. Salesforce returns the applicant to the thank-you screen without confirming the Lead was saved.
+
+Receipt and staff alert emails are configured in Salesforce, after their wording is approved.
