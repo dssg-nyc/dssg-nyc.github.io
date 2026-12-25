@@ -2,7 +2,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
 import './Header.css';
 import './GrantNavigation.css';
-import { APPLY_URL, homePath } from './grantPath';
+import { homePath } from './grantPath';
+import ApplyLink from './ApplyLink';
 
 // Above this width the full nav bar fits and the hamburger is hidden.
 // Kept in sync with the breakpoint in Header.css.
@@ -134,7 +135,7 @@ const Header = () => {
             >
               Data Diplomats
             </a>
-            <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="nav-link button-nav" onClick={closeMenu}>Apply</a>
+            <ApplyLink className="nav-link button-nav" onClick={closeMenu}>Apply</ApplyLink>
           </nav>
         </div>
       </header>

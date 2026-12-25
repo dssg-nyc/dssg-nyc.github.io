@@ -2,7 +2,7 @@ import './Projects.css';
 import useInViewReveal from './carousel/useInViewReveal';
 import StatCounter from './StatCounter';
 import SectionLink from './SectionLink';
-import { APPLY_URL } from './grantPath';
+import ApplyLink from './ApplyLink';
 
 const STATS = [
   { value: '450+', label: 'Registered volunteers' },
@@ -135,7 +135,7 @@ const Projects = () => {
             <SectionLink className="button accent" section="book">
               Book a free call
             </SectionLink>
-            <a className="button quiet" href={APPLY_URL} target="_blank" rel="noopener noreferrer">Apply for the grant</a>
+            <ApplyLink className="button quiet">Apply for the grant</ApplyLink>
           </div>
         </div>
 

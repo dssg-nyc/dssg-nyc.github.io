@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Seo from './Seo';
-import { APPLY_URL } from './grantPath';
+import ApplyLink from './ApplyLink';
+import { APPLICATION_OPEN } from './grantPath';
 import { GrantBlueprintRoute, NeonScene } from './GrantHomeMotion';
 
 const phases = [
@@ -54,7 +55,7 @@ function GrantHome() {
           <h1 id="grant-title">Build the <em>data tools</em> your nonprofit needs</h1>
           <p className="grant-lede">Selected nonprofits receive up to $5,000 in pro bono engineering and data science services. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
           <div className="grant-actions">
-            <a className="grant-button" href={APPLY_URL} target="_blank" rel="noopener noreferrer">Apply for the grant <span aria-hidden="true">→</span></a>
+            <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
             <Link className="grant-text-link" to="/past-projects">See past projects <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
@@ -92,9 +93,9 @@ function GrantHome() {
       <section className="grant-shell grant-section grant-apply-steps" aria-labelledby="grant-apply">
         <h2 id="grant-apply">How to apply</h2>
         <p>Tell us about one task that takes too much time, such as gathering numbers for a funder report, managing intake, or tracking who you serve. You don’t need to name a tool. Start with what you want to make easier.</p>
-        <p>Apply through our pro bono service request form. It opens in a new tab.</p>
+        {!APPLICATION_OPEN && <p>Apply through our pro bono service request form. It opens in a new tab.</p>}
         <div className="grant-actions">
-          <a className="grant-button" href={APPLY_URL} target="_blank" rel="noopener noreferrer">Apply for the grant <span aria-hidden="true">→</span></a>
+          <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
         </div>
       </section>
       <section className="grant-shell grant-section grant-faq" aria-labelledby="grant-faq">
