@@ -1,17 +1,21 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Seo from './Seo';
 import { NeonScene } from './GrantHomeMotion';
 import { deliverables, limits, organizationTypes, validateApplication } from './grantApplicationFields';
 import { applicationFormData, applicationSteps, questionCount } from './grantApplicationSteps';
-import { GRANT_PATH } from './grantPath';
+import { GRANT_PATH, RECAPTCHA_SITE_KEY } from './grantPath';
+import Recaptcha from './Recaptcha';
+import { postWebToLead, webToLeadEntries } from './webToLead';
+import webToLead from '../data/webToLead.json';
 import './GrantApplication.css';
 
-const reviewMode = import.meta.env.VITE_GRANT_REVIEW_MODE === 'true';
-
 function GrantApplication() {
-  const [screen, setScreen] = useState('intro');
+  const [params] = useSearchParams();
+  // Salesforce sends the applicant back to /apply/?submitted=1.
+  const [screen, setScreen] = useState(params.get('submitted') ? 'complete' : 'intro');
+  const [sending, setSending] = useState(false);
+  const captcha = useRef({ response: '', timestamp: 0 });
   const [answers, setAnswers] = useState({});
   const [error, setError] = useState('');
   const [editMode, setEditMode] = useState(false);
@@ -36,7 +40,15 @@ function GrantApplication() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [screen]);
 
+  // Coming back with the browser's Back button must not leave Send disabled.
+  useEffect(() => {
+    const reset = () => setSending(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
+
   const move = (destination) => {
+    captcha.current.response = '';
     setError('');
     setScreen(destination);
   };
@@ -69,8 +81,8 @@ function GrantApplication() {
 
   const submit = (event) => {
     event.preventDefault();
-    if (!reviewMode) return;
-    const { errors } = validateApplication(applicationFormData(answers));
+    if (sending) return;
+    const { payload, errors } = validateApplication(applicationFormData(answers));
     if (step) {
       if (errors[step.id]) {
         setError(errors[step.id]);
@@ -90,8 +102,14 @@ function GrantApplication() {
         setError(errors[firstInvalid.id]);
         return;
       }
-      setAnswers({});
-      move('complete');
+      if (!captcha.current.response) {
+        setError('Check the "I\'m not a robot" box before sending.');
+        return;
+      }
+      setSending(true);
+      postWebToLead(webToLead.action, webToLeadEntries(payload, webToLead, {
+        recaptchaResponse: captcha.current.response, timestamp: captcha.current.timestamp,
+      }));
     }
   };
 
@@ -125,7 +143,6 @@ function GrantApplication() {
   return (
     <main className="apply-draft" id="main-content" data-screen={screen}>
       <Seo title="Apply for the Nonprofit Technology Grant | NYC-DSSG" description="Tell us about your nonprofit and the data or technology problem you want to solve." type="website" name="Data Diplomats for Nonprofits" />
-      <Helmet><meta name="robots" content="noindex, nofollow" /></Helmet>
       <Link to={GRANT_PATH} className="apply-exit">← Back to the grant</Link>
       <div className="apply-shell">
         <aside className="apply-brand" aria-label="Grant details">
@@ -139,27 +156,25 @@ function GrantApplication() {
         <div className="apply-panel">
           <header className="apply-panel-top">
             <span>Grant application</span>
-            {reviewMode && <span className="apply-badge">Preview only</span>}
           </header>
           {screen === 'intro' ? (
             <section className="apply-content apply-welcome">
               <p className="apply-kicker">Data Diplomats for Nonprofits</p>
               <h1 ref={heading} tabIndex={-1}>Grant application</h1>
-              <p>Use made-up answers to try the form. The 48-hour pro bono engagement focuses on one technical problem. Nothing is sent or saved in this preview.</p>
+              <p>The 48-hour pro bono engagement focuses on one technical problem.</p>
               <p>Open to U.S. 501(c)(3)s and fiscally sponsored projects.<span className="apply-mobile-grant-terms"> Get up to $5,000 in pro bono services, not cash.</span></p>
-              {reviewMode ? <>
-                <button type="button" className="apply-primary" onClick={() => move(steps[0].id)}>Start application <span aria-hidden="true">→</span></button>
-                <p className="apply-muted">One question at a time. You can go back or edit answers before finishing.</p>
-              </> : <p className="apply-closed" role="status">Applications aren’t open here yet. This page cannot accept submissions.</p>}
+              <button type="button" className="apply-primary" onClick={() => move(steps[0].id)}>Start application <span aria-hidden="true">→</span></button>
+              <p className="apply-muted">One question at a time. You can go back or edit answers before sending.</p>
             </section>
           ) : screen === 'complete' ? (
             <section className="apply-content apply-complete">
-              <p className="apply-kicker">Review complete</p>
-              <h1 ref={heading} tabIndex={-1}>Test application passed</h1>
-              <p>This was a preview. Nothing was sent or saved.</p>
-              <button type="button" className="apply-primary" onClick={() => move(steps[0].id)}>Try another sample <span aria-hidden="true">→</span></button>
+              <p className="apply-kicker">Application sent</p>
+              <h1 ref={heading} tabIndex={-1}>Thank you</h1>
+              <p>Your application was sent. We’ll review it and email you about next steps.</p>
+              <p>Questions? Email <a href="mailto:dssgnyc@gmail.com">dssgnyc@gmail.com</a>.</p>
+              <Link className="apply-primary" to={GRANT_PATH}>Back to the grant <span aria-hidden="true">→</span></Link>
             </section>
-          ) : reviewMode && (
+          ) : (
             <form className="apply-content" onSubmit={submit} noValidate>
               <div className="apply-progress">
                 <span id="apply-progress-label">{step ? `${step.followUp ? 'Follow-up to question' : 'Question'} ${step.number} of ${questionCount}` : 'All questions complete'}</span>
@@ -179,7 +194,7 @@ function GrantApplication() {
               ) : (
                 <div className="apply-review">
                   <h1 tabIndex={-1} ref={heading}>Review your answers</h1>
-                  <p>Check your answers before running the test. You can edit any answer.</p>
+                  <p>Check your answers before sending. You can edit any answer.</p>
                   <dl>{steps.map(({ id, title }) => {
                     const value = answers[id];
                     return <div className="apply-review-row" key={id}>
@@ -188,18 +203,20 @@ function GrantApplication() {
                       <button type="button" className="apply-edit" id={`apply-edit-${id}`} aria-label={`Edit: ${title}`} onClick={() => edit(id)}>Edit</button>
                     </div>;
                   })}</dl>
+                  <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onChange={(response) => { captcha.current.response = response; setError(''); }} onReady={() => { captcha.current.timestamp = Date.now(); }} />
+                  {error && <p className="apply-error" role="alert">{error}</p>}
                 </div>
               )}
               <div className="apply-actions">
                 <button type="button" className="apply-secondary" onClick={back}><span aria-hidden="true">←</span> {editMode ? 'Cancel edit' : 'Back'}</button>
-                <button type="submit" className="apply-primary">
-                  {step ? (editMode ? (step.id === 'deliverables' && answers.deliverables?.includes('Other') && !answers.otherDeliverable?.trim() ? 'Continue' : 'Save answer') : (step.optional && !answers[step.id]?.trim() ? 'Skip for now' : 'Continue')) : 'Test application'} <span aria-hidden="true">→</span>
+                <button type="submit" className="apply-primary" disabled={sending}>
+                  {step ? (editMode ? (step.id === 'deliverables' && answers.deliverables?.includes('Other') && !answers.otherDeliverable?.trim() ? 'Continue' : 'Save answer') : (step.optional && !answers[step.id]?.trim() ? 'Skip for now' : 'Continue')) : (sending ? 'Sending' : 'Send application')} <span aria-hidden="true">→</span>
                 </button>
               </div>
             </form>
           )}
           <footer className="apply-panel-footer">
-            <span>{reviewMode ? 'Sample details only. Nothing is sent or saved.' : 'Don’t share confidential client data.'}</span>
+            <span>Don’t share confidential client data.</span>
             <Link to="/privacy">Privacy policy</Link>
           </footer>
         </div>

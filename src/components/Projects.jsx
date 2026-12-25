@@ -1,14 +1,8 @@
 import './Projects.css';
-import { Link } from 'react-router-dom';
-import PropTypes from 'prop-types';
 import useInViewReveal from './carousel/useInViewReveal';
 import StatCounter from './StatCounter';
-import diplomatsData from '../data/diplomats.json';
-import siteProperties from '../data/siteproperties.json';
 import SectionLink from './SectionLink';
-
-const ADVICE_FORM_URL = siteProperties.adviceFormUrl;
-const VOLUNTEER_FORM_URL = siteProperties.volunteerFormUrl;
+import ApplyLink from './ApplyLink';
 
 const STATS = [
   { value: '450+', label: 'Registered volunteers' },
@@ -95,9 +89,7 @@ const SERVICES = [
   },
 ];
 
-const BAND_PORTRAITS = diplomatsData.cohorts.flatMap((cohort) => cohort.members).slice(0, 5);
-
-const Projects = ({ grantPreview = false }) => {
+const Projects = () => {
   const [statsRef, areStatsRevealed] = useInViewReveal();
 
   return (
@@ -143,11 +135,7 @@ const Projects = ({ grantPreview = false }) => {
             <SectionLink className="button accent" section="book">
               Book a free call
             </SectionLink>
-            {grantPreview ? (
-              <Link className="button quiet" to="/apply">Preview the grant application</Link>
-            ) : (
-              <a className="button quiet" href={ADVICE_FORM_URL} target="_blank" rel="noopener noreferrer">Request advice</a>
-            )}
+            <ApplyLink className="button quiet">Apply for the grant</ApplyLink>
           </div>
         </div>
 
@@ -162,44 +150,9 @@ const Projects = ({ grantPreview = false }) => {
           ))}
         </div>
 
-        {/* Volunteers who land here get pointed at the program page. The grant page leaves this out. */}
-        {!grantPreview && (
-          <div className="np-volunteer">
-            <div className="np-volunteer-copy">
-              <p className="eyebrow on-dark">For volunteers</p>
-              <h3 className="np-volunteer-title">Want to be on the other side of the table?</h3>
-              <p className="np-volunteer-body">
-                Join our volunteer network to take on pro bono projects as your schedule allows, or apply to
-                the Data Diplomats Program for leadership and human-centered AI training.
-              </p>
-              <div className="np-volunteer-ctas">
-                <a className="button accent" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
-                  Volunteer with us
-                </a>
-                <a className="np-volunteer-link" href="https://www.datadiplomats.org">
-                  Explore the Data Diplomats Program →
-                </a>
-              </div>
-            </div>
-            <div className="np-volunteer-faces" aria-hidden="true">
-              {BAND_PORTRAITS.map((member) => (
-                <span key={member.name} className={`duotone duotone-${member.tint}`}>
-                  <img
-                    src={member.image}
-                    alt=""
-                    loading="lazy"
-                    style={member.photoZoom ? { transform: `scale(${member.photoZoom})` } : undefined}
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
 };
-
-Projects.propTypes = { grantPreview: PropTypes.bool };
 
 export default Projects;

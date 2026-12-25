@@ -7,8 +7,8 @@ export const deliverables = [
 export const organizationTypes = ['501(c)(3) public charity', 'Fiscally sponsored project'];
 
 export const limits = {
-  contactName: 120, contactEmail: 254, organization: 180, contactTitle: 120,
-  website: 400, location: 120, organizationType: 90, ein: 20, staffHandoff: 150, requirements: 3000,
+  contactName: 80, contactEmail: 80, organization: 180, contactTitle: 120,
+  website: 255, location: 80, organizationType: 90, ein: 20, staffHandoff: 150, requirements: 3000,
   otherDeliverable: 150, timeline: 150, references: 1200, collaborators: 1500, communities: 1500,
 };
 

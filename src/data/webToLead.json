@@ -1,0 +1,19 @@
+{
+  "action": "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Di8000003g51Z",
+  "orgId": "00Di8000003g51Z",
+  "returnUrl": "https://www.nyc-dssg.org/apply/?submitted=1",
+  "recaptchaKeyName": "nyc_dssg_org",
+  "recaptchaSiteKey": "6LczA1EuAAAAAINNGkXjRRXxL9OwR-I6gS0nRnRF",
+  "customFieldIds": {
+    "Organization_Type__c": "00NiE0000016Tpz",
+    "EIN__c": "00NiE0000016UxJ",
+    "Project_Requirements__c": "00NiE0000016Uqr",
+    "Deliverables__c": "00NiE0000016VAD",
+    "Other_Deliverable__c": "00NiE0000016V3l",
+    "Expected_Timeline__c": "00NiE0000016UsT",
+    "References_Resources__c": "00NiE0000016Tmk",
+    "Project_Stakeholders__c": "00NiE0000016Uu5",
+    "Community_Impact__c": "00NiE0000016Uvh",
+    "Feedback_Contact__c": "00NiE0000016V5N"
+  }
+}

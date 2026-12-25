@@ -30,6 +30,12 @@ const PrivacyPolicy = () => {
       <h3>Information you give us</h3>
       <ul>
         <li>
+          <strong>Grant application</strong> (stored in Salesforce): your name,
+          work email, role, organization details including an optional EIN, and
+          your answers about the project. Google reCAPTCHA checks that the form
+          is sent by a person.
+        </li>
+        <li>
           <strong>Contact form</strong> (processed by Formspree): your email
           address and the project description you write.
         </li>
@@ -120,7 +126,7 @@ const PrivacyPolicy = () => {
       </p>
       <ul>
         <li>
-          Formspree (contact form), Kit/ConvertKit (email), Luma (events),
+          Salesforce (grant applications), Formspree (contact form), Kit/ConvertKit (email), Luma (events),
           Givebutter (donations), Google (calendar booking, fonts, and
           analytics/advertising if enabled), Substack (if you follow our
           newsletter link), GitHub (hosting and code).

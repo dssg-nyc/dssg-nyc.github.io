@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Seo from './Seo';
+import ApplyLink from './ApplyLink';
+import { APPLICATION_OPEN } from './grantPath';
 import { GrantBlueprintRoute, NeonScene } from './GrantHomeMotion';
 
 const phases = [
@@ -45,7 +47,7 @@ function GrantHome() {
   return (
     <main id="home" className="grant-page">
       <Seo title="Nonprofit Technology Grant: Data & AI Tools | NYC-DSSG" description="A technology grant for U.S. nonprofits: up to $5,000 in pro bono services, not cash. We build one dashboard, data workflow or AI tool with your team." type="website" name="Data Diplomats for Nonprofits" />
-      <Helmet><meta name="robots" content="noindex, nofollow" /></Helmet>
+      <Helmet><link rel="canonical" href="https://www.nyc-dssg.org/" /></Helmet>
       <section className="grant-hero" aria-labelledby="grant-title">
         <NeonScene />
         <div className="grant-shell grant-lead">
@@ -53,10 +55,9 @@ function GrantHome() {
           <h1 id="grant-title">Build the <em>data tools</em> your nonprofit needs</h1>
           <p className="grant-lede">Selected nonprofits receive up to $5,000 in pro bono engineering and data science services. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
           <div className="grant-actions">
-            <Link className="grant-button" to="/apply">Preview the grant application <span aria-hidden="true">→</span></Link>
+            <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
             <Link className="grant-text-link" to="/past-projects">See past projects <span aria-hidden="true">↗</span></Link>
           </div>
-          <p className="grant-preview-note">Preview only. Applications are not open here.</p>
         </div>
       </section>
       <section className="grant-shell grant-section grant-gives" aria-labelledby="grant-gives">
@@ -92,9 +93,9 @@ function GrantHome() {
       <section className="grant-shell grant-section grant-apply-steps" aria-labelledby="grant-apply">
         <h2 id="grant-apply">How to apply</h2>
         <p>Tell us about one task that takes too much time, such as gathering numbers for a funder report, managing intake, or tracking who you serve. You don’t need to name a tool. Start with what you want to make easier.</p>
-        <p className="grant-preview-note">Applications are not open yet.</p>
+        {!APPLICATION_OPEN && <p>Apply through our pro bono service request form. It opens in a new tab.</p>}
         <div className="grant-actions">
-          <Link className="grant-button" to="/apply">Preview the grant application <span aria-hidden="true">→</span></Link>
+          <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
         </div>
       </section>
       <section className="grant-shell grant-section grant-faq" aria-labelledby="grant-faq">

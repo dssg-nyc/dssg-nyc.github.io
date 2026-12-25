@@ -7,11 +7,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/grant-preview-route.mjs",
+    "build": "vite build && node scripts/spa-routes.mjs",
     "cname": "echo https://dssg-nyc.github.io > ./dist/CNAME",
     "deploy": "gh-pages -d dist",
     "preview": "vite preview",
-    "test:grant": "node --test tests/grant-application.test.mjs"
+    "test:grant": "node --test tests/grant-application.test.mjs tests/grant-lead.test.mjs tests/web-to-lead.test.mjs"
   },
   "dependencies": {
     "@formspree/react": "^2.5.1",

@@ -85,3 +85,5 @@
 .neon-grant .apply-content :is(p, dd) { color: var(--neon-ink); }
 .neon-grant .apply-content .apply-kicker { color: var(--neon-sand); }
 .neon-grant .apply-content .apply-error { color: #ffc3aa; }
+.apply-captcha { margin-top: 1.2rem; min-height: 78px; }
+.neon-grant .apply-content a.apply-primary { color: #07132d; width: fit-content; }
