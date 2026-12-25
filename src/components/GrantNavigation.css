@@ -1,0 +1,16 @@
+/* Navigation rules and fonts restored from the Dec 22 offline reference. */
+@font-face { font-family: "Grant Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/grant/inter-400.woff2) format("woff2"); }
+.grant-original-nav { --neon-night: #00122e; --neon-panel: #001a44; --neon-dim: #1e4a8f; --neon-blue: #4c9bff; --neon-sand: #f9b27a; --neon-orange: #f47e2d; --font-arcade: Orbitron, "Grant Inter", sans-serif; --font-primary: "Grant Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.modern-header.grant-original-nav { background: #00122ef5; border-color: #4c9bff45; box-shadow: 0 5px 24px #00122e66; }
+.modern-header.grant-original-nav.scrolled { background: #00122efa; }
+.grant-original-nav .logo-img { background: #f3ecdd; border-radius: 50%; width: 2.7rem; height: 2.7rem; object-fit: contain; padding: 2px; margin-right: .7rem; }
+.grant-original-nav .logo-title { font-family: var(--font-arcade); font-size: 1.28rem; color: #fff; line-height: 1.32; }
+.grant-original-nav .logo-subtitle { color: var(--neon-sand); letter-spacing: .09em; }
+.grant-original-nav .nav-divider,.grant-original-nav .nav-link-program { border-color: var(--neon-blue); }
+.grant-original-nav .nav-divider { background: #4c9bff60; }
+.grant-original-nav .nav-link:not(.button-nav) { color: #e3eeff; }
+.grant-original-nav .nav-link:not(.button-nav):is(:hover,.active) { color: var(--neon-sand); background: #001a44; }
+.grant-original-nav .nav-link.button-nav { background: var(--neon-orange); color: var(--neon-night); }
+.grant-original-nav .nav-toggle { background: var(--neon-panel); border-color: var(--neon-dim); }
+.grant-original-nav .nav-toggle-bar { background: #e3eeff; }
+@media (max-width: 1000px) { .grant-original-nav .nav-menu.is-open { background: var(--neon-night); border-color: #4c9bff70; } }

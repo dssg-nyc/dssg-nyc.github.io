@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { Link, useLocation } from 'react-router-dom';
+import { homePath } from './grantPath';
 
 /**
  * Link to a section by id, optionally on another page.
@@ -10,7 +11,7 @@ import { Link, useLocation } from 'react-router-dom';
  * section on arrival. A click on the current page scrolls directly too,
  * since re-clicking the same hash does not change the location.
  */
-const SectionLink = ({ section, page = '/', onClick, ...rest }) => {
+const SectionLink = ({ section, page = homePath, onClick, ...rest }) => {
   const { pathname } = useLocation();
 
   const handleClick = (event) => {

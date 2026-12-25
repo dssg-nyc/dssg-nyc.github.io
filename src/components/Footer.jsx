@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 import siteProperties from '../data/siteproperties.json';
@@ -25,7 +26,8 @@ const CONNECT_LINKS = [
   { label: 'dssgnyc@gmail.com', href: 'mailto:dssgnyc@gmail.com' },
 ];
 
-const Footer = () => {
+// Grant pages speak to nonprofit applicants, so they drop the volunteer column.
+const Footer = ({ grantPage = false }) => {
   return (
     <footer className="modern-footer">
       <div className="footer-inner">
@@ -70,20 +72,22 @@ const Footer = () => {
               ))}
             </nav>
 
-            <nav className="footer-column" aria-label="For volunteers">
-              <h2 className="footer-column-title">For volunteers</h2>
-              {VOLUNTEER_LINKS.map((link) =>
-                link.to ? (
-                  <Link key={link.label} to={link.to}>
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                )
-              )}
-            </nav>
+            {!grantPage && (
+              <nav className="footer-column" aria-label="For volunteers">
+                <h2 className="footer-column-title">For volunteers</h2>
+                {VOLUNTEER_LINKS.map((link) =>
+                  link.to ? (
+                    <Link key={link.label} to={link.to}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  )
+                )}
+              </nav>
+            )}
 
             <nav className="footer-column" aria-label="Connect">
               <h2 className="footer-column-title">Connect</h2>
@@ -131,5 +135,7 @@ const Footer = () => {
     </footer>
   );
 };
+
+Footer.propTypes = { grantPage: PropTypes.bool };
 
 export default Footer;
