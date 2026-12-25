@@ -1,0 +1,283 @@
+@font-face{font-family:Orbitron;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/grant/orbitron.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:VT323;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/grant/vt323.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.neon-grant {
+  --neon-night: #03132e;
+  --neon-ink: #d7e7fc;
+  --neon-sand: #ffc58e;
+  --neon-orange: #ff9c54;
+  --font-arcade: 'Orbitron', 'Inter', system-ui, sans-serif;
+  --font-pixel: 'VT323', ui-monospace, monospace;
+  background: var(--neon-night);
+}
+.grant-page { color: var(--neon-ink); background: var(--neon-night); }
+.grant-page :is(h1,h2,h3,p) { margin: 0; }
+.grant-shell { width: min(100% - 3rem, 73rem); margin-inline: auto; }
+.grant-hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(48rem, 100svh); background: linear-gradient(155deg,#03132e 8%,#082c5d 77%,#0d396a); display: grid; align-items: center; padding: 8.3rem 0 6.5rem; }
+.grant-lead { z-index: 1; }
+.grant-kicker { display: flex; align-items: center; gap: 0.65rem; font: 400 1.32rem/1.1 var(--font-pixel); color: var(--neon-sand); text-transform: uppercase; letter-spacing: 0.07em; }
+.grant-kicker::before { content: ''; display: block; width: 0.52rem; height: 0.52rem; flex: none; background: var(--neon-orange); box-shadow: 0 0 14px var(--neon-orange); }
+.grant-page h1 { margin-top: 0.8rem; max-width: 13ch; color: #fff; font: 800 clamp(2.25rem, 5vw, 4.8rem)/1.08 var(--font-arcade); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; text-shadow: 0 0 22px #f47e2d50; }
+.grant-page h1 em { color: var(--neon-sand); font-style: normal; }
+.grant-page .grant-lede { margin-top: 1.2rem; max-width: 33rem; color: #f1f6ff; font-size: clamp(1rem, 1.55vw, 1.24rem); text-shadow: 0 1px 5px #071831; }
+.grant-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.45rem; }
+.grant-button { min-height: 2.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.72rem 1.05rem; background: var(--neon-orange); color: #05142d; text-decoration: none; font-weight: 800; border-radius: 0.5rem; box-shadow: 0 0 1.2rem #f47e2d42; }
+.grant-button:hover { background: #ffc58e; color: #05142d; }
+.grant-text-link { color: #deecff; text-underline-offset: 0.25em; font-weight: 700; }
+.grant-text-link:hover { color: #ffc58e; }
+.grant-page a:focus-visible { outline: 3px solid #7cb8ff; outline-offset: 4px; }
+.grant-page .grant-preview-note { margin-top: 0.72rem; color: #cfddf4; font-size: 0.82rem; }
+.neon-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.neon-sun-wrap { position: absolute; right: max(5vw, calc((100% - 70rem) / 2)); bottom: 7.4rem; filter: drop-shadow(0 0 1.7rem #f47e2d92); }
+.neon-sun { width: clamp(13rem, 29vw, 26rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#ffd08a, #ff9a50 48%, #f26931 80%, #ff8f4c); mask-image: repeating-linear-gradient(#000 0 13px,transparent 13px 19px); }
+.neon-horizon { position: absolute; inset: auto 0 0; height: 13rem; overflow: hidden; background: linear-gradient(180deg,#1963aa49, #051a3a 86%); border-top: 1px solid #6cb1ef87; perspective: 13rem; }
+.neon-horizon::before { content: ''; position: absolute; inset: -5rem -40% -50%; transform-origin: 50% 52%; transform: rotateX(62deg) scale(1.2); background-image: linear-gradient(#61b6ff60 1px,transparent 1px), linear-gradient(90deg,#61b6ff60 1px,transparent 1px); background-size: 2.1rem 1.48rem; }
+.neon-scene-compact .neon-horizon { perspective: 6rem; }
+.neon-scene-compact .neon-horizon::before { inset: -2.6rem -50% -50%; }
+.grant-facts { padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); position: relative; border: 1px solid #4c9bff70; border-top: 2px solid var(--neon-orange); border-radius: 0.7rem; background: #0a2146; overflow: hidden; }
+.grant-facts div { display: grid; gap: 0.28rem; padding: 0.9rem 1.1rem; border-left: 1px solid #355d8c; }
+.grant-facts div:first-child { border-left: 0; }
+.grant-facts strong { color: var(--neon-sand); font: 800 clamp(0.9rem, 2vw, 1.38rem)/1.25 var(--font-arcade); }
+.grant-facts span { font-size: 0.85rem; }
+.grant-page .grant-section { display: block; padding-block: clamp(2.7rem, 6vw, 5rem); }
+.grant-section h2 { margin-block: 0.55rem 0.72rem; color: #fff; font: 800 clamp(1.4rem, 3.3vw, 2.8rem)/1.17 var(--font-arcade); text-transform: uppercase; }
+.grant-section p { max-width: 65ch; }
+.grant-section p:not(.grant-kicker) { color: var(--neon-ink); }
+.grant-phases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; gap: 0.85rem; padding: 0; margin: 1.4rem 0 0; }
+.grant-phases li { border: 1px solid #395e90; background: #0a2146; padding: 1.05rem; border-radius: 0.55rem; }
+.grant-phases li > span { color: var(--neon-sand); font: 400 1.45rem/1 var(--font-pixel); }
+.grant-phases h3 { color: #fff; font-size: 1.12rem; }
+.grant-phase-in-view { animation: grant-phase-enter 450ms ease-out; }
+@keyframes grant-phase-enter { from { transform: translateY(0.7rem); } to { transform: none; } }
+.grant-eligibility, .grant-apply-steps, .grant-faq { border-top: 1px solid #395e90; }
+.grant-gives .grant-facts { margin-top: 1.4rem; }
+.grant-build > a { display: inline-block; margin-top: 1.1rem; }
+.grant-faq > div { max-width: 65ch; padding-block: 1rem; border-bottom: 1px solid #355d8c; }
+.grant-faq h3 { margin-bottom: 0.35rem; color: #fff; font-size: 1.08rem; }
+@media (max-width: 760px) {
+  .grant-shell { width: calc(100% - 1.7rem); }
+  .grant-hero { min-height: min(44rem, 95svh); padding: 7.2rem 0 5rem; }
+  .grant-lead { position: relative; }
+  .grant-hero .neon-sun-wrap { right: -3rem; bottom: 5.7rem; opacity: 0.45; }
+  .grant-hero .neon-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #03132eef, #03132e66 75%); }
+  .grant-hero .neon-horizon { height: 8.8rem; }
+  .grant-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .grant-facts div:nth-child(3) { border-left: 0; }
+  .grant-facts div:nth-child(n+3) { border-top: 1px solid #355d8c; }
+  .grant-phases { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .grant-phase-in-view { animation: none; } }
+
+.grant-hero { grid-template-columns: minmax(0, 1fr); }
+.grant-past-projects { padding-top: 4rem; }
+.grant-past-projects h1 { max-width: 19ch; }
+.grant-past-projects .grant-section + .grant-section { padding-top: 1rem; }
+
+/* The desktop and mobile hero share the original stripe mask. The artwork
+   changes only the ink on those bars; the bars themselves stay opaque. */
+.grant-hero .neon-sun-wrap {
+  width: clamp(19.375rem, 34vw, 28.25rem);
+  aspect-ratio: 1;
+  right: max(5vw, calc((100% - 71rem) / 2));
+  bottom: clamp(8.5rem, 18vh, 11rem);
+  isolation: isolate;
+  filter: none;
+}
+.grant-hero .neon-sun-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #f68847ab, #f46f4c6b 43%, #dd673c29 72%, transparent);
+  opacity: .5;
+  z-index: -1;
+}
+.grant-hero .neon-sun {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffd99b, #ffb56c 42%, #f7894c 74%, #ee6d43 98%);
+}
+.neon-sun-etch {
+  position: absolute;
+  inset: 4.5%;
+  background-color: #351421;
+  mask: url('./grant-vitruvian-etch.svg') center / 100% 100% no-repeat;
+  opacity: 0;
+}
+.grant-hero .neon-horizon { z-index: -1; }
+
+@keyframes grant-sun-etch { from { opacity: 0; } to { opacity: .91; } }
+@keyframes grant-sun-breathe { 0%, 100% { opacity: .5; } 50% { opacity: .585; } }
+@keyframes grant-grid-settle {
+  from { transform: rotateX(62deg) scale(1.2); }
+  to { transform: rotateX(62deg) translate3d(0, .65rem, 0) scale(1.2); }
+}
+@keyframes grant-grid-scroll { from { translate: 0 0; } to { translate: 0 .48rem; } }
+
+/* Progressive enhancement: browsers without scroll timelines keep the static
+   striped sun. Reduced motion shows the same plain sun without ambient drift. */
+@supports (animation-timeline: scroll(root block)) and (animation-range: 8px 91px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .neon-sun-etch {
+      animation: grant-sun-etch auto ease-in-out both;
+      animation-timeline: scroll(root block);
+      animation-range: 8px 91px;
+    }
+    .grant-hero .neon-horizon::before {
+      animation: grant-grid-scroll auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 360px;
+    }
+  }
+}
+@media (min-width: 761px) {
+  .grant-hero { min-height: max(41rem, min(46rem, 95svh)); padding-block: 6.9rem 5.2rem; }
+  .grant-hero h1 { font-size: clamp(2.15rem, 4.9vw, 4.43rem); }
+  .grant-page .grant-section { padding-block: 3.3rem; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .grant-hero .neon-sun-wrap::before { animation: grant-sun-breathe 4.8s ease-in-out 1 both; }
+  /* Move only the grid, not the horizon; the scroll effect runs separately. */
+  .grant-hero .neon-horizon::before { animation: grant-grid-settle 4.8s ease-out 1 both; }
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 8px 91px) {
+    .grant-hero .neon-horizon::before {
+      animation: grant-grid-settle 4.8s ease-out 1 both, grant-grid-scroll auto linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 360px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .grant-hero { min-height: 0; padding: 6.95rem 0 calc(min(72vw, 18.125rem) + 2.5rem); align-items: start; }
+  .grant-hero .neon-sun-wrap {
+    width: min(72vw, 18.125rem);
+    bottom: 2.05rem;
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 1;
+  }
+  .grant-hero .neon-sun { mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px); }
+  .grant-hero .neon-scene::after { background: linear-gradient(180deg, #03132e88, transparent 68%); z-index: -1; }
+  .neon-sun-etch { animation-range: 15px 148px; }
+}
+
+/* Blueprint Reveal: a washed light band is clipped to the same striped sun.
+   It makes one pass with the visitor's scroll, never running on its own. */
+.neon-sun-ripple {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, #fff2c988 49%, #ffeab638 55%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes grant-sun-ripple {
+  0% { transform: translateY(-64%); opacity: 0; }
+  13% { opacity: var(--grant-ripple-strength, .38); }
+  82% { opacity: var(--grant-ripple-strength, .38); }
+  100% { transform: translateY(64%); opacity: 0; }
+}
+
+.grant-blueprint {
+  overflow: visible;
+  --blueprint-line: #486d99;
+  --blueprint-light: #fd7d68;
+}
+.grant-blueprint-route {
+  display: block;
+  width: 100%;
+  height: 3.55rem;
+  margin-top: 1.25rem;
+  overflow: visible;
+}
+.grant-blueprint-route + .grant-phases { margin-top: .4rem; }
+.blueprint-route-guide, .blueprint-route-trace {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.blueprint-route-guide { stroke: var(--blueprint-line); }
+.blueprint-route-trace { stroke: var(--blueprint-light); opacity: .74; }
+.blueprint-route-marker {
+  fill: #ac4f4c;
+  stroke: #ffae98;
+  stroke-width: 1.55;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes grant-route-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grant-route-light {
+  from { fill: #0a2146; stroke: var(--blueprint-line); }
+  to { fill: #ffc29d; stroke: #fff0ce; filter: drop-shadow(0 0 3px #fa785b9c); }
+}
+@keyframes grant-route-vertical { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grant-route-mobile-light {
+  from { background-color: #0a2146; border-color: var(--blueprint-line); }
+  to { background-color: #ffc29d; border-color: #fff0ce; }
+}
+@media (max-width: 760px) {
+  .grant-hero .neon-sun-ripple { --grant-ripple-strength: .25; }
+  .grant-blueprint-route { display: none; }
+  .grant-blueprint-route + .grant-phases { position: relative; margin-top: 1.05rem; padding-left: 1.35rem; }
+  .grant-blueprint .grant-phases::before, .grant-blueprint .grant-phases::after {
+    content: '';
+    position: absolute;
+    inset: .16rem auto 1.35rem .34rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--blueprint-line);
+  }
+  .grant-blueprint .grant-phases::after { background: var(--blueprint-light); transform-origin: top; }
+  .grant-blueprint .grant-phases li { position: relative; }
+  .grant-blueprint .grant-phases li::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: .61rem;
+    height: .61rem;
+    top: 1.25rem;
+    left: -1.31rem;
+    background: #ac4f4c;
+    border: 1px solid #ffae98;
+    border-radius: 50%;
+  }
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 8px 91px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grant-hero .neon-sun-ripple {
+      animation: grant-sun-ripple auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 10px 188px;
+    }
+    .grant-blueprint { view-timeline: --grant-blueprint block; }
+    .blueprint-route-trace {
+      stroke-dasharray: 1;
+      animation: grant-route-trace auto linear both;
+      animation-timeline: --grant-blueprint;
+      animation-range: entry 19% entry 94%;
+    }
+    .blueprint-route-marker {
+      animation: grant-route-light auto ease-out both;
+      animation-timeline: --grant-blueprint;
+      animation-range: entry 31% entry 39%;
+    }
+    .blueprint-route-marker:nth-of-type(2) { animation-range: entry 56% entry 64%; }
+    .blueprint-route-marker:nth-of-type(3) { animation-range: entry 81% entry 89%; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .grant-blueprint .grant-phases { view-timeline: --grant-phases block; }
+    .grant-blueprint .grant-phases::after {
+      animation: grant-route-vertical auto linear both;
+      animation-timeline: --grant-phases;
+      animation-range: entry 3% entry 100%;
+    }
+    .grant-blueprint .grant-phases li::before {
+      animation: grant-route-mobile-light auto ease-out both;
+      animation-timeline: --grant-phases;
+      animation-range: entry 7% entry 17%;
+    }
+    .grant-blueprint .grant-phases li:nth-child(2)::before { animation-range: entry 39% entry 49%; }
+    .grant-blueprint .grant-phases li:nth-child(3)::before { animation-range: entry 71% entry 81%; }
+  }
+}
