@@ -1,4 +1,8 @@
-// The grant preview lives at its own search-friendly path. The default build
-// keeps its existing homepage at "/".
+import siteProperties from '../data/siteproperties.json';
+
+// The grant page is the homepage; this path serves the same page for search and links.
 export const GRANT_PATH = '/nonprofit-technology-grant';
-export const homePath = import.meta.env.VITE_GRANT_REVIEW_MODE === 'true' ? GRANT_PATH : '/';
+export const homePath = '/';
+
+// Applications go to the existing Google Form until the site saves to Salesforce.
+export const APPLY_URL = siteProperties.adviceFormUrl;

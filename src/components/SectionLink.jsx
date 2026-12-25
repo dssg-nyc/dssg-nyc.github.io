@@ -5,11 +5,9 @@ import { homePath } from './grantPath';
 /**
  * Link to a section by id, optionally on another page.
  *
- * HashRouter owns the URL fragment, so a plain href="#book" is read as a
- * route called "book" and renders an empty page. This goes through the
- * router instead (URL becomes #/page#section) and Header scrolls to the
- * section on arrival. A click on the current page scrolls directly too,
- * since re-clicking the same hash does not change the location.
+ * Goes through the router so Header can scroll to the section on arrival.
+ * A click on the current page scrolls directly too, since re-clicking the
+ * same hash does not change the location.
  */
 const SectionLink = ({ section, page = homePath, onClick, ...rest }) => {
   const { pathname } = useLocation();
