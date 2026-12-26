@@ -6,6 +6,7 @@ import ApplyLink from './ApplyLink';
 import { APPLICATION_OPEN } from './grantPath';
 import { GrantBlueprintRoute, NeonScene } from './GrantHomeMotion';
 import GrantServices from './GrantServices';
+import RotatingWord from './RotatingWord';
 
 const phases = [
   { title: 'Scope one deliverable', text: 'Agree on the problem, the intended users, and what can be done in 48 hours.' },
@@ -47,8 +48,8 @@ function GrantHome() {
         <NeonScene />
         <div className="grant-shell grant-lead">
           <p className="grant-kicker">Nonprofit technology grant</p>
-          <h1 id="grant-title">Build the <em>data tools</em> your nonprofit needs</h1>
-          <p className="grant-lede">Selected nonprofits receive up to $5,000 in pro bono engineering and data science services. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
+          <h1 id="grant-title" aria-label="Build the data tools your nonprofit needs">Build the <em><RotatingWord /> tools</em> your nonprofit needs</h1>
+          <p className="grant-lede">Selected nonprofits receive an in-kind tech service worth up to $5,000: pro bono engineering and data science. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
           <div className="grant-actions">
             <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
             <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>
@@ -58,9 +59,8 @@ function GrantHome() {
       <section className="grant-shell grant-section grant-gives" aria-labelledby="grant-gives">
         <h2 id="grant-gives">What this tech grant gives your nonprofit</h2>
         <div className="grant-facts">
-          <div><strong>Up to $5,000</strong><span>In pro bono services, not cash</span></div>
+          <div><strong>Up to $5,000</strong><span>In-kind tech services, not cash</span></div>
           <div><strong>48 hours</strong><span>Entire volunteer engagement</span></div>
-          <div><strong>$0</strong><span>Cost to grantees for services</span></div>
           <div><strong>One tool</strong><span>Your organization owns it</span></div>
         </div>
       </section>
