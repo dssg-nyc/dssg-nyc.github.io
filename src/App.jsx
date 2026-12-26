@@ -7,6 +7,7 @@ import GrantApplication from './components/GrantApplication';
 import GrantHome from './components/GrantHome';
 import GrantPastProjects from './components/GrantPastProjects';
 import Header from './components/Header';
+import MarginRain from './components/MarginRain';
 import Projects from './components/Projects';
 import Writing from './components/Writing';
 import Book from './components/Book';
@@ -36,6 +37,7 @@ function App() {
   return (
       <div className={themed ? 'App neon-grant' : 'App'}>
         <ScrollToTop />
+        {themed && <MarginRain />}
         <Header />
         <Routes>
           <Route path="/" element={grantHome} />
