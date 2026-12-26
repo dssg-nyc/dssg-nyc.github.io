@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Seo from './Seo';
 import { NeonScene } from './GrantHomeMotion';
-import { dataSources, deliverables, limits, organizationTypes, validateApplication } from './grantApplicationFields';
+import { dataSources, deliverables, limits, organizationTypes, sectors, validateApplication } from './grantApplicationFields';
 import { applicationFormData, applicationSteps, questionCount } from './grantApplicationSteps';
 import { GRANT_PATH, RECAPTCHA_SITE_KEY } from './grantPath';
 import Recaptcha from './Recaptcha';
@@ -10,7 +10,7 @@ import { postWebToLead, webToLeadEntries } from './webToLead';
 import webToLead from '../data/webToLead.json';
 import './GrantApplication.css';
 
-const radioOptions = { organizationType: organizationTypes, dataSource: dataSources };
+const radioOptions = { organizationType: organizationTypes, sector: sectors, dataSource: dataSources };
 
 function GrantApplication() {
   const [params] = useSearchParams();
@@ -91,6 +91,8 @@ function GrantApplication() {
         event.currentTarget.querySelector(`[name="${step.id}"]`)?.focus({ preventScroll: true });
         return;
       }
+      // Show the applicant the address as it will be sent.
+      if (step.id === 'website') setAnswers((old) => ({ ...old, website: payload.website }));
       const next = steps[index + 1];
       if (editMode && !(step.id === 'deliverables' && next?.followUp && errors.otherDeliverable)) {
         beforeEdit.current = null;
@@ -185,7 +187,7 @@ function GrantApplication() {
               {step ? (
                 <div className="apply-field" key={step.id}>
                   <div className="apply-question-type">
-                    <span>{step.number <= 8 ? 'Your organization' : 'Your project'}</span>
+                    <span>{step.number <= 9 ? 'Your organization' : 'Your project'}</span>
                     <span>{step.optional ? 'Optional' : 'Required'}</span>
                   </div>
                   <h1 id="apply-question" tabIndex={-1} ref={heading} aria-describedby="apply-progress-label">{step.title}</h1>

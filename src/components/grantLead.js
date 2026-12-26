@@ -2,10 +2,12 @@
 // nonprofit-success-ai/docs/salesforce-lead-fields.md. webToLead.js turns
 // the result into the Web-to-Lead form post.
 
+import { sectorValues } from './grantApplicationFields.js';
+
 const readable = [
   ['contactName', 'Contact name'], ['contactEmail', 'Work email'], ['organization', 'Organization'],
   ['contactTitle', 'Role'], ['website', 'Website'], ['location', 'State or territory'],
-  ['organizationType', 'Organization type'], ['ein', 'EIN'], ['requirements', 'What to build'],
+  ['organizationType', 'Organization type'], ['sector', 'Sector'], ['ein', 'EIN'], ['requirements', 'What to build'],
   ['deliverables', 'Deliverables'], ['otherDeliverable', 'Other deliverable'], ['dataSource', 'Data source'], ['timeline', 'Dates'],
   ['references', 'References'], ['collaborators', 'Who else is involved'],
   ['communities', 'Who the work impacts'], ['staffHandoff', 'Who gives feedback'],
@@ -35,6 +37,8 @@ export function grantLead(payload) {
     Project_Requirements__c: payload.requirements,
     // The org's picklist spells this one with a lower-case "testing".
     Deliverables__c: payload.deliverables.map((item) => item.replace('AB Testing', 'AB testing')).join(';'),
+    Sector__c: sectorValues[payload.sector],
+    EIN__c: payload.ein.replace(/\D/g, ''),
     Data_Source__c: payload.dataSource,
     Expected_Timeline__c: payload.timeline,
     Project_Stakeholders__c: payload.collaborators,
@@ -45,6 +49,5 @@ export function grantLead(payload) {
   if (payload.references) lead.References_Resources__c = payload.references;
   if (payload.otherDeliverable) lead.Other_Deliverable__c = payload.otherDeliverable;
   if (payload.staffHandoff) lead.Feedback_Contact__c = payload.staffHandoff;
-  if (payload.ein) lead.EIN__c = payload.ein.replace(/\D/g, '');
   return lead;
 }
