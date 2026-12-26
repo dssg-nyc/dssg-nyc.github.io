@@ -1,6 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import './components/GrantNeon.css';
+import './components/GrantNeonLower.css';
 import { APPLICATION_OPEN, FALLBACK_APPLY_URL, GRANT_PATH } from './components/grantPath';
 import GrantApplication from './components/GrantApplication';
 import GrantHome from './components/GrantHome';
