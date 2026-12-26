@@ -69,9 +69,6 @@
 @media (prefers-reduced-motion: reduce) { .grant-phase-in-view { animation: none; } }
 
 .grant-hero { grid-template-columns: minmax(0, 1fr); }
-.grant-past-projects { padding-top: 4rem; }
-.grant-past-projects h1 { max-width: 19ch; }
-.grant-past-projects .grant-section + .grant-section { padding-top: 1rem; }
 
 /* The desktop and mobile hero share the original stripe mask. The artwork
    changes only the ink on those bars; the bars themselves stay opaque. */

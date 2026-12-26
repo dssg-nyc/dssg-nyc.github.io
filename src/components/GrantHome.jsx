@@ -56,7 +56,7 @@ function GrantHome() {
           <p className="grant-lede">Selected nonprofits receive up to $5,000 in pro bono engineering and data science services. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
           <div className="grant-actions">
             <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
-            <Link className="grant-text-link" to="/past-projects">See past projects <span aria-hidden="true">↗</span></Link>
+            <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
@@ -74,7 +74,7 @@ function GrantHome() {
         <ul className="grant-phases">
           {examples.map((example) => <li key={example}><p>{example}</p></li>)}
         </ul>
-        <Link className="grant-text-link" to="/past-projects">See past projects <span aria-hidden="true">↗</span></Link>
+        <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>
       </section>
       <section className="grant-shell grant-section grant-blueprint" aria-labelledby="grant-how">
         <p className="grant-kicker">From scope to handoff</p>
