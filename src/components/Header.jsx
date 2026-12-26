@@ -118,7 +118,6 @@ const Header = () => {
             aria-label="Main navigation"
           >
             <NavLink to={homePath} className="nav-link" onClick={closeMenu}>The Grant</NavLink>
-            <NavLink to="/past-projects" className="nav-link" onClick={closeMenu}>Past Projects</NavLink>
             <NavLink to="/portfolio" className="nav-link" onClick={closeMenu}>
               Our Work
             </NavLink>

@@ -51,7 +51,6 @@
 @keyframes grant-phase-enter { from { transform: translateY(0.7rem); } to { transform: none; } }
 .grant-eligibility, .grant-apply-steps, .grant-faq { border-top: 1px solid #395e90; }
 .grant-gives .grant-facts { margin-top: 1.4rem; }
-.grant-build > a { display: inline-block; margin-top: 1.1rem; }
 .grant-faq > div { max-width: 65ch; padding-block: 1rem; border-bottom: 1px solid #355d8c; }
 .grant-faq h3 { margin-bottom: 0.35rem; color: #fff; font-size: 1.08rem; }
 @media (max-width: 760px) {
@@ -69,9 +68,6 @@
 @media (prefers-reduced-motion: reduce) { .grant-phase-in-view { animation: none; } }
 
 .grant-hero { grid-template-columns: minmax(0, 1fr); }
-.grant-past-projects { padding-top: 4rem; }
-.grant-past-projects h1 { max-width: 19ch; }
-.grant-past-projects .grant-section + .grant-section { padding-top: 1rem; }
 
 /* The desktop and mobile hero share the original stripe mask. The artwork
    changes only the ink on those bars; the bars themselves stay opaque. */

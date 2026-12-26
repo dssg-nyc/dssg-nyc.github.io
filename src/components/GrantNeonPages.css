@@ -1,0 +1,109 @@
+/* Our Work, Events, Blog, the legal pages and the cookie banner in the same
+   navy, orange and Orbitron system as the grant pages. Visual only. */
+
+html, body { background: #03132e; }
+
+.neon-grant :is(.portfolio-page, .events-page, .legal-page, .blog-container, .consent-banner) {
+  --ink: #fff;
+  --paper: var(--neon-night);
+  --paper-deep: #12305f;
+  --surface: #0a2146;
+  --surface-border: #395e90;
+  --gray-500: #a9c0e3;
+  --gray-600: #d7e7fc;
+  --gray-700: #d7e7fc;
+  --gray-800: #fff;
+  --primary-blue: var(--neon-sand);
+  --primary-orange: var(--neon-orange);
+  --secondary-blue: #7cb8ff;
+  --accent-orange: var(--neon-orange);
+  --accent-green: var(--neon-sand);
+}
+.neon-grant :is(.portfolio-page, .events-page, .legal-page, .blog-container) {
+  --font-display: var(--font-arcade);
+  background-color: var(--neon-night);
+  color: var(--neon-ink);
+}
+
+/* Orbitron ships in one weight and runs wide, so headings step down a size. */
+.neon-grant :is(.portfolio-page, .events-page, .legal-page) :is(.page-intro-title, h2, h3, .events-aside-lead) {
+  font-family: var(--font-arcade);
+  font-weight: 800;
+}
+.neon-grant .page-intro-title { color: #fff; font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.17; text-transform: uppercase; }
+.neon-grant .page-intro-title em { color: var(--neon-sand); font-style: normal; }
+.neon-grant :is(.portfolio-page, .events-page, .legal-page) .eyebrow {
+  font: 400 1.32rem/1.1 var(--font-pixel);
+  letter-spacing: 0.07em;
+  color: var(--neon-sand);
+}
+.neon-grant :is(.portfolio-page, .events-page, .legal-page) .eyebrow::before {
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-top: 0.25rem;
+  background: var(--neon-orange);
+  box-shadow: 0 0 14px var(--neon-orange);
+}
+.neon-grant .portfolio-page .display-heading { color: #fff; font-size: clamp(1.4rem, 3.3vw, 2.4rem); line-height: 1.17; text-transform: uppercase; }
+
+/* Buttons */
+.neon-grant :is(.portfolio-page, .events-page) .button.accent { background: var(--neon-orange); color: #05142d; }
+.neon-grant :is(.portfolio-page, .events-page) .button.accent:hover { background: #ffc58e; }
+
+/* Our Work */
+.neon-grant .impact-carousel { background: linear-gradient(155deg, #03132e 8%, #082c5d 77%, #0d396a); border-block: 1px solid #395e90; }
+.neon-grant .ic-eyebrow { font-family: var(--font-arcade); font-weight: 800; font-size: clamp(1.1rem, 2.4vw, 1.8rem); color: var(--neon-orange); }
+.neon-grant .ic-title { font-family: var(--font-arcade); font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.6rem); }
+.neon-grant .ic-impact { border-top-color: var(--neon-orange); }
+.neon-grant .ic-impact-label { color: var(--neon-sand); }
+.neon-grant .portfolio-card { box-shadow: none; }
+.neon-grant .portfolio-card.paper-card:nth-child(n) { border-top: 2px solid var(--neon-orange); }
+.neon-grant .portfolio-card:hover { box-shadow: 0 0 1.4rem #f47e2d42; }
+.neon-grant .portfolio-title { font-size: 1.2rem; }
+.neon-grant .portfolio-card .portfolio-kicker { color: var(--neon-sand); }
+.neon-grant .portfolio-stats li { background: #12305f; }
+.neon-grant .portfolio-link:hover { color: var(--neon-sand); }
+.neon-grant .portfolio-cta { border-left-color: var(--neon-orange); }
+.neon-grant .portfolio-cta-title { color: #fff; font-size: 1.25rem; }
+
+/* Events */
+.neon-grant .events-calendar.paper-card { border-top: 2px solid var(--neon-orange); }
+.neon-grant .events-aside-card.paper-card { border-top: 2px solid var(--neon-orange); }
+.neon-grant .events-aside-title { font-size: 1.25rem; }
+.neon-grant .events-aside-dark { background: #0a2146; border: 1px solid #395e90; }
+.neon-grant .events-aside-lead { font-size: 1.05rem; line-height: 1.45; }
+.neon-grant .events-aside-link { color: var(--neon-sand); }
+
+/* Legal */
+.neon-grant .legal-article h2 { font-size: 1.1rem; color: #fff; }
+.neon-grant .legal-article h3 { font-family: var(--font-primary); font-weight: 700; }
+.neon-grant .legal-article th { color: #fff; }
+.neon-grant .legal-article a, .neon-grant .legal-link-button { color: var(--neon-sand); }
+
+/* Blog */
+.neon-grant .blog-container { font-family: var(--font-primary); padding-top: calc(80px + 1.5rem); width: 100%; }
+.neon-grant .blog-container :is(h1, h2) { font-family: var(--font-arcade); font-weight: 800; color: #fff; text-transform: uppercase; }
+.neon-grant .blog-container h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); border-bottom-color: var(--neon-orange); }
+.neon-grant .blog-container h2 { font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
+.neon-grant .blog-container :is(h3, h4) { color: #fff; }
+.neon-grant .blog-post-summary h2 a { color: #fff; }
+.neon-grant .blog-post-summary h2 a:hover { color: var(--neon-sand); }
+.neon-grant .blog-container :is(p, li, time) { color: var(--neon-ink); }
+.neon-grant .blog-container a:not(h2 a) { color: var(--neon-sand); }
+.neon-grant .blog-post { border-bottom-color: #395e90; }
+.neon-grant .blog-post code { background: #0a2146; }
+.neon-grant .blog-post code.inline { background: #12305f; color: var(--neon-sand); border-color: #395e90; }
+
+/* Cookie banner */
+.neon-grant .consent-banner { border-color: #395e90; border-top: 2px solid var(--neon-orange); }
+.neon-grant .consent-btn { background: transparent; color: #deecff; border-color: #4c9bff; }
+.neon-grant .consent-btn-primary { background: var(--neon-orange); border-color: var(--neon-orange); color: #05142d; }
+
+/* The /impact-stories page starts under the fixed header. */
+.neon-grant > .stories-section:first-of-type { padding-top: 6rem; }
+
+/* Scroll reveal (useSectionReveal.js) */
+.neon-grant .reveal { opacity: 0; transform: translateY(32px); }
+.neon-grant .reveal.reveal-in { opacity: 1; transform: none; transition: opacity 450ms ease-out, transform 450ms ease-out; }
+.neon-grant .np-wrap > .np-ctas { border-top: 0; padding-top: 0; }
+@media print { .neon-grant .reveal { opacity: 1; transform: none; } }
