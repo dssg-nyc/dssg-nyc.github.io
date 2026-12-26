@@ -5,7 +5,7 @@ export const OPEN_CONSENT_EVENT = 'dssg-open-consent-settings';
 const GOOGLE_TAG_ID = import.meta.env.VITE_GOOGLE_TAG_ID || 'AW-18527015092';
 // The label of the Google Ads conversion action for a completed grant application.
 // Nothing is reported while this is empty.
-const GRANT_CONVERSION_LABEL = '';
+const GRANT_CONVERSION_LABEL = '78xBCI3hu9UdELShr4JF';
 const GRANT_PENDING_KEY = 'dssg_grant_submit_pending';
 
 export const defaultPreferences = () => ({
