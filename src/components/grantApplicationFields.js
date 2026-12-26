@@ -6,20 +6,43 @@ export const deliverables = [
 
 export const organizationTypes = ['501(c)(3) public charity', 'Fiscally sponsored project'];
 
+// What applicants see, mapped to the Sector__c picklist value in Salesforce.
+export const sectorValues = {
+  Museums: 'Museums (NTEE A50)',
+  Newsrooms: 'Newsrooms (NTEE A30)',
+  Immigration: 'Immigration (NTEE R21)',
+  'Food sustainability': 'Food sustainability (NTEE K)',
+  'Mental health': 'Mental health (NTEE F)',
+  'Youth education': 'Youth education (NTEE B)',
+  Transportation: 'Transportation (NTEE W40)',
+  Democracy: 'Democracy (NTEE R40)',
+  Other: 'Other',
+};
+export const sectors = Object.keys(sectorValues);
+
+// Adds https:// to a bare domain and repairs a mistyped "https:/" or "http//".
+export function normalizeWebsite(value) {
+  const text = value.trim();
+  if (!text) return '';
+  if (/^https?[:;/]/i.test(text)) return text.replace(/^(https?)[:;]?\/*/i, (_, scheme) => `${scheme.toLowerCase()}://`);
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`;
+}
+
 // Matches the Data_Source__c picklist values in Salesforce.
 export const dataSources = ['Public-record data', 'Internal or private data', 'Both', 'Not sure yet'];
 
 export const limits = {
   contactName: 80, contactEmail: 80, organization: 180, contactTitle: 120,
-  website: 255, location: 80, organizationType: 90, ein: 20, staffHandoff: 150, requirements: 3000, dataSource: 40,
+  website: 255, location: 80, organizationType: 90, sector: 40, ein: 20, staffHandoff: 150, requirements: 3000, dataSource: 40,
   otherDeliverable: 150, timeline: 150, references: 1200, collaborators: 1500, communities: 1500,
 };
 
 export function validateApplication(formData) {
   const payload = Object.fromEntries(Object.keys(limits).map((key) => [key, String(formData.get(key) ?? '').trim()]));
+  payload.website = normalizeWebsite(payload.website);
   payload.deliverables = formData.getAll('deliverables').map(String);
   const errors = {};
-  for (const key of ['contactName', 'contactEmail', 'organization', 'website', 'location', 'organizationType', 'requirements', 'dataSource', 'timeline', 'collaborators', 'communities']) {
+  for (const key of ['contactName', 'contactEmail', 'organization', 'website', 'location', 'organizationType', 'sector', 'ein', 'requirements', 'dataSource', 'timeline', 'collaborators', 'communities']) {
     if (!payload[key]) errors[key] = 'Please complete this field.';
   }
   for (const [key, max] of Object.entries(limits)) {
@@ -40,6 +63,7 @@ export function validateApplication(formData) {
     }
   }
   if (!organizationTypes.includes(payload.organizationType)) errors.organizationType = 'Choose one of the eligible organization types.';
+  if (!sectors.includes(payload.sector)) errors.sector = 'Choose one of the options.';
   if (!dataSources.includes(payload.dataSource)) errors.dataSource = 'Choose one of the options.';
   if (!payload.deliverables.length || payload.deliverables.some((value) => !deliverables.includes(value))) {
     errors.deliverables = 'Choose at least one deliverable.';
