@@ -87,3 +87,6 @@
 .neon-grant :is(.np-section, .book-section) .button.quiet:hover { background: #12305f; color: var(--neon-sand); }
 .neon-grant .story-link:hover { color: var(--neon-sand); }
 .neon-grant :is(.np-section, .stories-section, .book-section) a:focus-visible { outline-color: #7cb8ff; }
+
+/* Margin code rain (MarginRain.jsx). Below the header and any dialog. */
+.margin-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
