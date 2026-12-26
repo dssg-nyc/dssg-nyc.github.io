@@ -1,11 +1,11 @@
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import './components/GrantNeon.css';
 import './components/GrantNeonLower.css';
+import './components/GrantNeonPages.css';
 import { APPLICATION_OPEN, FALLBACK_APPLY_URL, GRANT_PATH } from './components/grantPath';
 import GrantApplication from './components/GrantApplication';
 import GrantHome from './components/GrantHome';
-import GrantPastProjects from './components/GrantPastProjects';
 import Header from './components/Header';
 import MarginRain from './components/MarginRain';
 import Projects from './components/Projects';
@@ -25,7 +25,9 @@ import AiPolicy from './components/legal/AiPolicy';
 
 function App() {
   const { pathname } = useLocation();
-  const themed = /^\/(?:(?:nonprofit-technology-grant|apply|past-projects)\/?)?$/.test(pathname);
+  // Every page wears the navy theme. The grant pages also get the margin rain
+  // and a footer without the volunteer column.
+  const grantRoute = /^\/(?:(?:nonprofit-technology-grant|apply)\/?)?$/.test(pathname);
   const grantHome = (
     <>
       <GrantHome />
@@ -35,15 +37,15 @@ function App() {
     </>
   );
   return (
-      <div className={themed ? 'App neon-grant' : 'App'}>
+      <div className="App neon-grant">
         <ScrollToTop />
-        {themed && <MarginRain />}
+        {grantRoute && <MarginRain />}
         <Header />
         <Routes>
           <Route path="/" element={grantHome} />
           <Route path={GRANT_PATH} element={grantHome} />
           <Route path="/apply" element={APPLICATION_OPEN ? <GrantApplication /> : <ExternalRedirect to={FALLBACK_APPLY_URL} />} />
-          <Route path="/past-projects" element={<GrantPastProjects />} />
+          <Route path="/past-projects" element={<Navigate to="/portfolio" replace />} />
           <Route path="/impact-stories" element={<Writing />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
@@ -54,7 +56,7 @@ function App() {
           <Route path="/cookies" element={<CookiePolicy />} />
           <Route path="/ai-policy" element={<AiPolicy />} />
         </Routes>
-        <Footer grantPage={themed} />
+        <Footer grantPage={grantRoute} />
         <CookieConsent />
       </div>
   );
