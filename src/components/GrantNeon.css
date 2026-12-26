@@ -19,6 +19,12 @@
 .grant-kicker::before { content: ''; display: block; width: 0.52rem; height: 0.52rem; flex: none; background: var(--neon-orange); box-shadow: 0 0 14px var(--neon-orange); }
 .grant-page h1 { margin-top: 0.8rem; max-width: 13ch; color: #fff; font: 800 clamp(2.25rem, 5vw, 4.8rem)/1.08 var(--font-arcade); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; text-shadow: 0 0 22px #f47e2d50; }
 .grant-page h1 em { color: var(--neon-sand); font-style: normal; }
+.grant-page .grant-deadline { margin-top: 0.75rem; color: var(--neon-sand); font-size: 0.95rem; font-weight: 600; }
+/* The hidden "data" keeps the slot one width, so the headline never reflows on a swap. */
+.grant-swap { display: inline-grid; justify-items: start; overflow: hidden; vertical-align: bottom; }
+.grant-swap::after { content: 'data'; visibility: hidden; grid-area: 1 / 1; }
+.grant-swap-word { grid-area: 1 / 1; animation: grant-swap-in 420ms ease-out; }
+@keyframes grant-swap-in { from { opacity: 0; transform: translateY(0.6em); } }
 .grant-page .grant-lede { margin-top: 1.2rem; max-width: 33rem; color: #f1f6ff; font-size: clamp(1rem, 1.55vw, 1.24rem); text-shadow: 0 1px 5px #071831; }
 .grant-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.45rem; }
 .grant-button { min-height: 2.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.72rem 1.05rem; background: var(--neon-orange); color: #05142d; text-decoration: none; font-weight: 800; border-radius: 0.5rem; box-shadow: 0 0 1.2rem #f47e2d42; }
@@ -34,7 +40,7 @@
 .neon-horizon::before { content: ''; position: absolute; inset: -5rem -40% -50%; transform-origin: 50% 52%; transform: rotateX(62deg) scale(1.2); background-image: linear-gradient(#61b6ff60 1px,transparent 1px), linear-gradient(90deg,#61b6ff60 1px,transparent 1px); background-size: 2.1rem 1.48rem; }
 .neon-scene-compact .neon-horizon { perspective: 6rem; }
 .neon-scene-compact .neon-horizon::before { inset: -2.6rem -50% -50%; }
-.grant-facts { padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); position: relative; border: 1px solid #4c9bff70; border-top: 2px solid var(--neon-orange); border-radius: 0.7rem; background: #0a2146; overflow: hidden; }
+.grant-facts { padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); position: relative; border: 1px solid #4c9bff70; border-top: 2px solid var(--neon-orange); border-radius: 0.7rem; background: #0a2146; overflow: hidden; }
 .grant-facts div { display: grid; gap: 0.28rem; padding: 0.9rem 1.1rem; border-left: 1px solid #355d8c; }
 .grant-facts div:first-child { border-left: 0; }
 .grant-facts strong { color: var(--neon-sand); font: 800 clamp(0.9rem, 2vw, 1.38rem)/1.25 var(--font-arcade); }
@@ -61,8 +67,7 @@
   .grant-hero .neon-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #03132eef, #03132e66 75%); }
   .grant-hero .neon-horizon { height: 8.8rem; }
   .grant-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .grant-facts div:nth-child(3) { border-left: 0; }
-  .grant-facts div:nth-child(n+3) { border-top: 1px solid #355d8c; }
+  .grant-facts div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #355d8c; }
   .grant-phases { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .grant-phase-in-view { animation: none; } }
