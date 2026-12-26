@@ -6,7 +6,7 @@ const readable = [
   ['contactName', 'Contact name'], ['contactEmail', 'Work email'], ['organization', 'Organization'],
   ['contactTitle', 'Role'], ['website', 'Website'], ['location', 'State or territory'],
   ['organizationType', 'Organization type'], ['ein', 'EIN'], ['requirements', 'What to build'],
-  ['deliverables', 'Deliverables'], ['otherDeliverable', 'Other deliverable'], ['timeline', 'Dates'],
+  ['deliverables', 'Deliverables'], ['otherDeliverable', 'Other deliverable'], ['dataSource', 'Data source'], ['timeline', 'Dates'],
   ['references', 'References'], ['collaborators', 'Who else is involved'],
   ['communities', 'Who the work impacts'], ['staffHandoff', 'Who gives feedback'],
 ];
@@ -35,6 +35,7 @@ export function grantLead(payload) {
     Project_Requirements__c: payload.requirements,
     // The org's picklist spells this one with a lower-case "testing".
     Deliverables__c: payload.deliverables.map((item) => item.replace('AB Testing', 'AB testing')).join(';'),
+    Data_Source__c: payload.dataSource,
     Expected_Timeline__c: payload.timeline,
     Project_Stakeholders__c: payload.collaborators,
     Community_Impact__c: payload.communities,

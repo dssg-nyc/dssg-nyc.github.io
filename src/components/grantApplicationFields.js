@@ -6,9 +6,12 @@ export const deliverables = [
 
 export const organizationTypes = ['501(c)(3) public charity', 'Fiscally sponsored project'];
 
+// Matches the Data_Source__c picklist values in Salesforce.
+export const dataSources = ['Public-record data', 'Internal or private data', 'Both', 'Not sure yet'];
+
 export const limits = {
   contactName: 80, contactEmail: 80, organization: 180, contactTitle: 120,
-  website: 255, location: 80, organizationType: 90, ein: 20, staffHandoff: 150, requirements: 3000,
+  website: 255, location: 80, organizationType: 90, ein: 20, staffHandoff: 150, requirements: 3000, dataSource: 40,
   otherDeliverable: 150, timeline: 150, references: 1200, collaborators: 1500, communities: 1500,
 };
 
@@ -16,7 +19,7 @@ export function validateApplication(formData) {
   const payload = Object.fromEntries(Object.keys(limits).map((key) => [key, String(formData.get(key) ?? '').trim()]));
   payload.deliverables = formData.getAll('deliverables').map(String);
   const errors = {};
-  for (const key of ['contactName', 'contactEmail', 'organization', 'website', 'location', 'organizationType', 'requirements', 'timeline', 'collaborators', 'communities']) {
+  for (const key of ['contactName', 'contactEmail', 'organization', 'website', 'location', 'organizationType', 'requirements', 'dataSource', 'timeline', 'collaborators', 'communities']) {
     if (!payload[key]) errors[key] = 'Please complete this field.';
   }
   for (const [key, max] of Object.entries(limits)) {
@@ -37,6 +40,7 @@ export function validateApplication(formData) {
     }
   }
   if (!organizationTypes.includes(payload.organizationType)) errors.organizationType = 'Choose one of the eligible organization types.';
+  if (!dataSources.includes(payload.dataSource)) errors.dataSource = 'Choose one of the options.';
   if (!payload.deliverables.length || payload.deliverables.some((value) => !deliverables.includes(value))) {
     errors.deliverables = 'Choose at least one deliverable.';
   }

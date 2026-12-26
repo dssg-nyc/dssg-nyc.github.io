@@ -9,6 +9,7 @@ const baseSteps = [
   { id: 'ein', title: 'Employer Identification Number (EIN)', optional: true, inputMode: 'numeric', placeholder: '12-3456789', help: 'Use your organization’s EIN, or your fiscal sponsor’s EIN if you’re fiscally sponsored. Enter 9 digits, with or without the hyphen. Do not enter a Social Security number.' },
   { id: 'requirements', title: 'What would you like us to help you build?', type: 'textarea', help: 'Describe the main challenge, who will use the tool, and what you want it to do. If you have several ideas, start with the most important one.' },
   { id: 'deliverables', title: 'What kind of deliverable do you need?', type: 'deliverables', help: 'Select all that apply. We’ll scope one deliverable together.' },
+  { id: 'dataSource', title: 'Will this engagement use public-record data or your organization’s internal/private data?', type: 'dataSource', help: 'Just tell us which kind. Don’t share any data here.' },
   { id: 'timeline', title: 'Are there any dates we should know about?', help: 'The engagement lasts 48 hours once it starts. Tell us about any outside deadline or say if your timing is flexible.', placeholder: 'e.g. Flexible' },
   { id: 'references', title: 'References or resources', optional: true, type: 'textarea', help: 'Links to public examples, existing tools or public datasets are welcome. Don’t share private files.' },
   { id: 'collaborators', title: 'Who else is involved in the project?', type: 'textarea', help: 'Tell us what roles they’ll play. If it’s just you, say so.' },
