@@ -50,7 +50,7 @@ function GrantHome() {
         <div className="grant-shell grant-lead">
           <p className="grant-kicker">Nonprofit technology grant</p>
           <h1 id="grant-title" aria-label="Build the data tools your nonprofit needs">Build the <em><RotatingWord /> tools</em> your nonprofit needs</h1>
-          <p className="grant-lede">Selected nonprofits receive an in-kind tech service worth up to $5,000: pro bono engineering and data science. In one 48-hour engagement, volunteers work with you to build a dashboard, workflow, or AI tool your organization can keep.</p>
+          <p className="grant-lede">Selected nonprofits get up to $5,000 in pro bono, in-kind tech: a dashboard, workflow or AI tool to keep, built in 48 hours.</p>
           <div className="grant-actions">
             <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
             <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>

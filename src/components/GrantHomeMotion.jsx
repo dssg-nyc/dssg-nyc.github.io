@@ -5,12 +5,8 @@ export function NeonScene({ compact = false }) {
     <div className={`neon-scene${compact ? ' neon-scene-compact' : ''}`} aria-hidden="true">
       <div className="neon-sun-wrap">
         <div className="neon-sun">
-          {!compact && (
-            <>
-              <span className="neon-sun-ripple" />
-              <span className="neon-sun-etch" />
-            </>
-          )}
+          {!compact && <span className="neon-sun-ripple" />}
+          <span className="neon-sun-etch" />
         </div>
       </div>
       <div className="neon-horizon" />

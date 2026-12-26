@@ -11,13 +11,15 @@
 .apply-exit, .apply-shell { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .apply-exit { display: flex; width: fit-content; margin-left: max(1.5rem, calc((100% - 68rem) / 2)); margin-bottom: 0.8rem; min-height: 2.75rem; align-items: center; font-size: 0.86rem; font-weight: 700; }
 .apply-shell { display: grid; grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.5fr); border: 1px solid #568fd28f; border-radius: 1.35rem; background: #061b3e; }
-.apply-brand { position: relative; isolation: isolate; border-radius: 1.35rem 0 0 1.35rem; min-height: 32.5rem; align-self: start; background: linear-gradient(165deg, #071f4a, #07366d 73%, #0c3d79); overflow: hidden; }
+.apply-brand { position: relative; isolation: isolate; border-radius: 1.35rem 0 0 1.35rem; min-height: 35rem; align-self: start; background: linear-gradient(165deg, #071f4a, #07366d 73%, #0c3d79); overflow: hidden; }
 .apply-brand-copy { padding: clamp(1.6rem, 3.4vw, 2.6rem); }
 .apply-draft .apply-kicker { color: var(--neon-sand); font: 400 1.35rem/1.08 var(--font-pixel); letter-spacing: 0.065em; text-transform: uppercase; }
 .apply-draft .apply-brand-title { color: #fff; font: 800 clamp(1.67rem, 2.7vw, 2.15rem)/1.15 var(--font-arcade); text-transform: uppercase; margin: 0.75rem 0; }
 .apply-brand-copy > p:last-child { color: #e1ecff; font-size: 0.93rem; max-width: 27ch; }
-.apply-brand .neon-sun-wrap { top: auto; right: 50%; bottom: 6rem; transform: translateX(50%); }
-.apply-brand .neon-sun { width: clamp(8rem, 15vw, 12rem); }
+.apply-brand .neon-sun-wrap { top: auto; right: 50%; bottom: 1.75rem; transform: translateX(50%); z-index: 1; filter: drop-shadow(0 0 1.7rem #f47e2d80); }
+/* The Vitruvian Sun logo: the landing hero's sun with the figure always etched in. */
+.apply-brand .neon-sun { position: relative; overflow: hidden; width: clamp(11rem, 19vw, 15rem); background: linear-gradient(180deg, #ffd99b, #ffb56c 42%, #f7894c 74%, #ee6d43 98%); }
+.apply-brand .neon-sun-etch { opacity: .91; animation: none; }
 .apply-brand .neon-horizon { height: 7.2rem; transform: none; }
 .apply-panel { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid #568fd270; border-radius: 0 1.35rem 1.35rem 0; background: #061b3e; }
 .apply-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.95rem clamp(1.1rem, 4vw, 2.5rem); border-bottom: 1px solid #568fd240; color: #eaf3ff; font-size: 0.86rem; font-weight: 750; }
@@ -68,11 +70,11 @@
   .apply-exit { margin-left: 0.85rem; margin-bottom: 0.25rem; }
   .apply-brand { display: none; }
   [data-screen='intro'] .apply-brand { display: block; min-height: 8.3rem; border-radius: 0.9rem 0.9rem 0 0; }
-  .apply-brand-copy { position: relative; z-index: 1; padding: 0.95rem 1.05rem 2.25rem; }
+  .apply-brand-copy { position: relative; z-index: 1; padding: 0.95rem 8.4rem 2.25rem 1.05rem; }
   .apply-draft .apply-brand-title { font-size: 1.17rem; margin: 0.35rem 0 0; }
   .apply-brand-copy > p:last-child { display: none; }
-  .apply-brand .neon-sun-wrap { right: 1.1rem; bottom: 1.65rem; transform: none; }
-  .apply-brand .neon-sun { width: 5.05rem; mask-image: repeating-linear-gradient(#000 0 8px,transparent 8px 12px); }
+  .apply-brand .neon-sun-wrap { right: 1rem; bottom: 1rem; transform: none; }
+  .apply-brand .neon-sun { width: 6.4rem; mask-image: repeating-linear-gradient(#000 0 8px,transparent 8px 12px); }
   .apply-brand .neon-horizon { height: 2.15rem; }
   .apply-panel { border-left: 0; border-radius: 0.9rem; min-height: 26rem; }
   [data-screen='intro'] .apply-panel { border-radius: 0 0 0.9rem 0.9rem; min-height: 0; }
