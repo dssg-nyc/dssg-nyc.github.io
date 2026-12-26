@@ -31,7 +31,7 @@ const PrivacyPolicy = () => {
       <ul>
         <li>
           <strong>Grant application</strong> (stored in Salesforce): your name,
-          work email, role, organization details including an optional EIN, and
+          work email, role, organization details including your EIN (required), and
           your answers about the project. Google reCAPTCHA checks that the form
           is sent by a person.
         </li>
