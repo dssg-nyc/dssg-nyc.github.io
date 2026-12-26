@@ -19,6 +19,7 @@
 .grant-kicker::before { content: ''; display: block; width: 0.52rem; height: 0.52rem; flex: none; background: var(--neon-orange); box-shadow: 0 0 14px var(--neon-orange); }
 .grant-page h1 { margin-top: 0.8rem; max-width: 13ch; color: #fff; font: 800 clamp(2.25rem, 5vw, 4.8rem)/1.08 var(--font-arcade); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; text-shadow: 0 0 22px #f47e2d50; }
 .grant-page h1 em { color: var(--neon-sand); font-style: normal; }
+.grant-page .grant-deadline { margin-top: 0.75rem; color: var(--neon-sand); font-size: 0.95rem; font-weight: 600; }
 /* The hidden "data" keeps the slot one width, so the headline never reflows on a swap. */
 .grant-swap { display: inline-grid; justify-items: start; overflow: hidden; vertical-align: bottom; }
 .grant-swap::after { content: 'data'; visibility: hidden; grid-area: 1 / 1; }

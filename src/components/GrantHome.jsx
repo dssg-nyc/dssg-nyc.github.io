@@ -7,6 +7,7 @@ import { APPLICATION_OPEN } from './grantPath';
 import { GrantBlueprintRoute, NeonScene } from './GrantHomeMotion';
 import GrantServices from './GrantServices';
 import RotatingWord from './RotatingWord';
+import ApplyDeadline from './ApplyDeadline';
 
 const phases = [
   { title: 'Scope one deliverable', text: 'Agree on the problem, the intended users, and what can be done in 48 hours.' },
@@ -54,6 +55,7 @@ function GrantHome() {
             <ApplyLink className="grant-button">Apply for the grant <span aria-hidden="true">→</span></ApplyLink>
             <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>
           </div>
+          <ApplyDeadline />
         </div>
       </section>
       <section className="grant-shell grant-section grant-gives" aria-labelledby="grant-gives">
