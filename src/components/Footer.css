@@ -1,8 +1,10 @@
 /* Site footer — navy band shared by every page. Columns split the two
-   audiences the same way the header does: nonprofits, then volunteers. */
+   audiences the same way the header does: nonprofits, then volunteers.
+   The ground is the header's navy. */
 
 .modern-footer {
-  background: var(--gradient-primary);
+  background: #00122e;
+  border-top: 1px solid #4c9bff45;
   color: white;
   padding: var(--space-2xl) 0 0;
   margin-top: auto;
@@ -51,9 +53,9 @@
 }
 
 .footer-brand-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
+  font-family: Orbitron, var(--font-primary);
+  font-weight: 800;
+  font-size: 1.28rem;
   line-height: 1.1;
 }
 
@@ -87,7 +89,7 @@
 }
 
 .footer-social-link:hover {
-  background: var(--accent-orange);
+  background: #f47e2d;
   transform: translateY(-2px);
 }
 
@@ -116,7 +118,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-sand);
+  color: #f9b27a;
 }
 
 .footer-column a {
@@ -136,13 +138,13 @@
   margin-top: 0.4rem;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
-  background: var(--accent-orange);
-  color: white;
-  font-weight: 600;
+  background: #f47e2d;
+  color: #00122e;
+  font-weight: 700;
 }
 
 .footer-column a.footer-donate:hover {
-  background: #A8440B;
+  background: #ffc58e;
   text-decoration: none;
 }
 
