@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import useSectionReveal from './hooks/useSectionReveal';
 import './App.css';
 import './components/GrantNeon.css';
 import './components/GrantNeonLower.css';
@@ -25,6 +26,7 @@ import AiPolicy from './components/legal/AiPolicy';
 
 function App() {
   const { pathname } = useLocation();
+  useSectionReveal(pathname);
   // Every page wears the navy theme. The grant pages also get the margin rain
   // and a footer without the volunteer column.
   const grantRoute = /^\/(?:(?:nonprofit-technology-grant|apply)\/?)?$/.test(pathname);
