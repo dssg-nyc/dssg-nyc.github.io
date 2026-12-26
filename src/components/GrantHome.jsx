@@ -5,17 +5,12 @@ import Seo from './Seo';
 import ApplyLink from './ApplyLink';
 import { APPLICATION_OPEN } from './grantPath';
 import { GrantBlueprintRoute, NeonScene } from './GrantHomeMotion';
+import GrantServices from './GrantServices';
 
 const phases = [
   { title: 'Scope one deliverable', text: 'Agree on the problem, the intended users, and what can be done in 48 hours.' },
   { title: 'Build and test', text: 'Work with volunteer data scientists and engineers. Give feedback on the tool while it’s being built.' },
   { title: 'Hand it over', text: 'Your organization owns what we build. We’ll show your staff how to use it.' },
-];
-
-const examples = [
-  'A dashboard for your next funder report.',
-  'An intake workflow that cuts out duplicate entry.',
-  'A tool to track who your program serves.',
 ];
 
 const faqs = [
@@ -69,13 +64,7 @@ function GrantHome() {
           <div><strong>One tool</strong><span>Your organization owns it</span></div>
         </div>
       </section>
-      <section className="grant-shell grant-section grant-build" aria-labelledby="grant-build">
-        <h2 id="grant-build">What we can build with your nonprofit</h2>
-        <ul className="grant-phases">
-          {examples.map((example) => <li key={example}><p>{example}</p></li>)}
-        </ul>
-        <Link className="grant-text-link" to="/portfolio">See our work <span aria-hidden="true">↗</span></Link>
-      </section>
+      <GrantServices />
       <section className="grant-shell grant-section grant-blueprint" aria-labelledby="grant-how">
         <p className="grant-kicker">From scope to handoff</p>
         <h2 id="grant-how">What happens in 48 hours</h2>
