@@ -101,3 +101,9 @@ html, body { background: #03132e; }
 
 /* The /impact-stories page starts under the fixed header. */
 .neon-grant > .stories-section:first-of-type { padding-top: 6rem; }
+
+/* Scroll reveal (useSectionReveal.js) */
+.neon-grant .reveal { opacity: 0; transform: translateY(32px); }
+.neon-grant .reveal.reveal-in { opacity: 1; transform: none; transition: opacity 450ms ease-out, transform 450ms ease-out; }
+.neon-grant .np-wrap > .np-ctas { border-top: 0; padding-top: 0; }
+@media print { .neon-grant .reveal { opacity: 1; transform: none; } }
