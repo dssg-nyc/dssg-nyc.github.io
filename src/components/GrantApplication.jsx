@@ -8,6 +8,7 @@ import { GRANT_PATH, RECAPTCHA_SITE_KEY } from './grantPath';
 import Recaptcha from './Recaptcha';
 import { postWebToLead, webToLeadEntries } from './webToLead';
 import webToLead from '../data/webToLead.json';
+import { markGrantSubmitPending, reportGrantConversion } from '../consent/consent';
 import './GrantApplication.css';
 
 const radioOptions = { organizationType: organizationTypes, sector: sectors, dataSource: dataSources };
@@ -41,6 +42,11 @@ function GrantApplication() {
     heading.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [screen]);
+
+  const returned = params.get('submitted') === '1';
+  useEffect(() => {
+    if (returned) reportGrantConversion();
+  }, [returned]);
 
   // Coming back with the browser's Back button must not leave Send disabled.
   useEffect(() => {
@@ -111,9 +117,11 @@ function GrantApplication() {
         return;
       }
       setSending(true);
-      postWebToLead(webToLead.action, webToLeadEntries(payload, webToLead, {
+      const entries = webToLeadEntries(payload, webToLead, {
         recaptchaResponse: captcha.current.response, timestamp: captcha.current.timestamp,
-      }));
+      });
+      markGrantSubmitPending();
+      postWebToLead(webToLead.action, entries);
     }
   };
 
