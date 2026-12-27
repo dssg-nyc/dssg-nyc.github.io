@@ -65,7 +65,7 @@
       "members": [
         {
           "name": "Jian",
-          "image": "/images/jianhead.png",
+          "image": "/images/jianhead.webp",
           "role": "Data Science Manager - Volunteer",
           "bio": "A passionate advocate for data science driving social change, with research in Computational Social Sciences at the Max-Planck Institute. Interested in open-source intelligence and AI agentic systems. Brings community organizing training and years in big data to social good and civic tech.",
           "linkedin": "",
@@ -75,7 +75,7 @@
         },
         {
           "name": "Ursula",
-          "image": "/images/ursula_pic.png",
+          "image": "/images/ursula_pic.webp",
           "role": "Data Scientist",
           "bio": "Ursula is a Brooklyn-based data scientist leading DSSG NYC's nonprofit engagement, researching voter engagement, economic development, and public infrastructure. She began as a lawyer in open data policy, then spent three years on civic projects in Tbilisi, Georgia.",
           "linkedin": "",
@@ -84,7 +84,7 @@
         },
         {
           "name": "Carina",
-          "image": "/images/carina_pic.png",
+          "image": "/images/carina_pic.webp",
           "role": "Data Professional",
           "bio": "Carina is a data professional with a Master's in Data Science and a dual Bachelor's in Quantitative Economics and Fine Arts from Tufts University. She volunteers with nonprofits in the data and civic tech space, drawn to the intersections between data, art, and community.",
           "linkedin": "",
@@ -101,7 +101,7 @@
       "members": [
         {
           "name": "Aarya",
-          "image": "/images/aarya_headshot.png",
+          "image": "/images/aarya_headshot.webp",
           "role": "AI/ML Engineer",
           "bio": "AI systems & compliance automation, trading terminals, national-scale ed-tech verification platforms (Mexico), IEEE SCET chair — 30+ initiatives, technical talent development, nonprofit data challenges.",
           "linkedin": "",
@@ -119,7 +119,7 @@
         },
         {
           "name": "Franklin",
-          "image": "/images/franklin_headshot.png",
+          "image": "/images/franklin_headshot.webp",
           "role": "Computer Vision Engineer",
           "bio": "Computer vision engineering, worked in ocean carbon sequestration (Running Tide), Breathily co-founder — RGB-D lung-function testing for ALS, interested in mental health tech and democracy tech, published research at UCSF & UC Berkeley, Founder of FOIA-FLUENT.",
           "linkedin": "",

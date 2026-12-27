@@ -5,7 +5,7 @@ const STORIES = [
     category: 'Public health equity',
     tint: 'green',
     title: 'NYC NourishAI Hackathon: AI built for health and food equity',
-    image: '/images/nourishAI.png',
+    image: '/images/nourishAI.webp',
     value: '$15,000',
     valueLabel: 'in social and technical value',
     quote:
@@ -17,7 +17,7 @@ const STORIES = [
     category: 'Transportation safety',
     tint: 'orange',
     title: 'NYC Transportation Safety Hackathon: Stop Super Speeders',
-    image: '/images/superspeeder.jpg',
+    image: '/images/superspeeder.webp',
     value: '$19,000',
     valueLabel: 'in pro bono software',
     summary:
