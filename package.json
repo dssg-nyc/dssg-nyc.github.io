@@ -23,7 +23,7 @@
     "react-calendly": "^4.1.1",
     "react-dom": "^18.2.0",
     "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^6.26.0",
+    "react-router-dom": "^7.18.8",
     "three": "^0.169.0"
   },
   "devDependencies": {
