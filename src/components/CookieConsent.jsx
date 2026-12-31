@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   OPEN_CONSENT_EVENT,
@@ -32,6 +32,20 @@ const CookieConsent = () => {
   const [showPrefs, setShowPrefs] = useState(false);
   const [choices, setChoices] = useState(() => readConsent() || defaultPreferences());
   const gpc = hasGlobalPrivacyControl();
+  const banner = useRef(null);
+
+  // Full-screen layouts (the application) leave this much room under them.
+  useEffect(() => {
+    const element = banner.current;
+    if (!element || !window.ResizeObserver) return undefined;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty('--consent-height', `${element.offsetHeight}px`));
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--consent-height');
+    };
+  }, [visible]);
 
   useEffect(() => {
     const openSettings = () => {
@@ -55,7 +69,7 @@ const CookieConsent = () => {
   }
 
   return (
-    <div className="consent-banner" role="dialog" aria-label="Cookie and privacy preferences">
+    <div ref={banner} className="consent-banner" role="dialog" aria-label="Cookie and privacy preferences">
       <div className="consent-inner">
         <p className="consent-text">
           We use only essential storage by default. With your permission we also use
