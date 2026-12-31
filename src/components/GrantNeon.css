@@ -319,3 +319,16 @@
     min-height: 100svh;
   }
 }
+/* Keep the introduction above the horizon line: two lines instead of three.
+   The height the third line took moves to the foot, so the sun and horizon stay. */
+@media (min-width: 1181px) {
+  .grant-hero { --foot: 7.35rem; }
+  .grant-page .grant-hero .grant-lede { max-width: 42rem; margin-top: 1rem; }
+}
+/* Too narrow for two lines beside the sun: move the text up instead, and add
+   the same height to the foot. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .grant-hero { --top: 6.1rem; --foot: 6.9rem; }
+  .grant-page .grant-hero h1 { margin-top: 0.4rem; }
+  .grant-page .grant-hero .grant-lede { margin-top: 0.7rem; }
+}
