@@ -1,0 +1,9 @@
+/* Partner logos are drawn for a light ground. */
+.community-section .logo-cloud-item img {
+  background: #f3ecdd;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.75rem;
+  box-sizing: content-box;
+}
+
+.community-section .employer-circle .eyebrow { justify-content: center; }

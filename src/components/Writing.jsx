@@ -33,7 +33,8 @@ const PARTNERS = [
   { src: '/images/social/give.png', alt: 'G.I.V.E. Inc.' },
 ];
 
-const Writing = () => {
+// eslint-disable-next-line react/prop-types
+const Writing = ({ showPartners = true }) => {
   return (
     <section className="stories-section" id="writing">
       <div className="stories-wrap">
@@ -75,6 +76,7 @@ const Writing = () => {
           ))}
         </div>
 
+        {showPartners && (
         <div className="stories-partners">
           <h3 className="stories-partners-title">Organizations we’ve built with</h3>
           <div className="stories-partners-logos">
@@ -83,6 +85,7 @@ const Writing = () => {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );
