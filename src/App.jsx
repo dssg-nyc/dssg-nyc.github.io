@@ -15,8 +15,6 @@ import VolunteerCommunity from './components/VolunteerCommunity';
 import Writing from './components/Writing';
 import Book from './components/Book';
 import Footer from './components/Footer';
-import Blog from './components/Blog';
-import BlogPost from './components/BlogPost';
 import ExternalRedirect from './components/ExternalRedirect';
 import Events from './components/Events';
 import Portfolio from './components/Portfolio';
@@ -53,8 +51,8 @@ function App() {
           <Route path="/apply" element={APPLICATION_OPEN ? <GrantApplication /> : <ExternalRedirect to={FALLBACK_APPLY_URL} />} />
           <Route path="/past-projects" element={<Navigate to="/portfolio" replace />} />
           <Route path="/impact-stories" element={<Writing />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:id" element={<BlogPost />} />
+          {/* Retire the leftover blog and send its old article URLs to the Data Diplomats News page. */}
+          <Route path="/blog/*" element={<ExternalRedirect to="https://www.datadiplomats.org/impact-stories" />} />
           <Route path="/diplomats" element={<ExternalRedirect to="https://www.datadiplomats.org" />} />
           <Route path="/events" element={<Events />} />
           <Route path="/portfolio" element={<Portfolio />} />
