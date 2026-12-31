@@ -1,0 +1,20 @@
+.employer-circle {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.employer-circle svg {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  margin: 1.5rem auto 1rem;
+}
+
+.employer-circle .employer-boundary { fill: #fff; stroke: #002d72; stroke-width: 2; }
+.employer-circle .employer circle { fill: #f6f1e4; stroke: #e2d8bf; stroke-width: 1; }
+.employer-circle .employer.is-top circle { fill: #fff; stroke: #e8651a; stroke-width: 2.5; }
+.employer-circle .employer text { fill: #002d72; font-weight: 700; }
+.employer-circle figcaption { font-size: 0.85rem; opacity: 0.75; }
+.employer-circle .employer-circle-sub { margin: 0.5rem auto 0; max-width: 40rem; }
