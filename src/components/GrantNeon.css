@@ -282,3 +282,40 @@
     .grant-blueprint .grant-phases li:nth-child(3)::before { animation-range: entry 71% entry 81%; }
   }
 }
+
+/* The hero fills the window. The first grid row is the hero as it was laid out,
+   so the headline and sun stay put; the grid floor runs on below it. */
+.grant-hero {
+  --top: 8.3rem;
+  --foot: 6.5rem;
+  --laid-out: min(48rem, 100svh);
+  --floor: 13rem;
+  grid-template-rows: minmax(calc(var(--laid-out) - var(--top) - var(--foot)), max-content) 1fr;
+}
+.grant-hero .neon-scene { grid-area: 1 / 1 / 2 / 2; inset: calc(-1 * var(--top)) 0 calc(-1 * var(--foot)); overflow: visible; }
+.grant-hero .neon-horizon {
+  top: calc(100% - var(--floor));
+  bottom: -100svh;
+  height: auto;
+  background: linear-gradient(180deg, #1963aa49, #051a3a calc(var(--floor) * 0.86));
+  perspective-origin: 50% calc(var(--floor) / 2);
+}
+/* The same grid plane as before, sized from the floor, not the taller box. */
+.grant-hero .neon-horizon::before { bottom: auto; height: calc(var(--floor) * 1.5 + 5rem); }
+@media (min-width: 761px) {
+  .grant-hero {
+    --top: 6.9rem;
+    --foot: 5.2rem;
+    --laid-out: max(41rem, min(46rem, 95svh));
+    min-height: max(var(--laid-out), 100svh);
+  }
+}
+@media (max-width: 760px) {
+  .grant-hero {
+    --top: 6.95rem;
+    --foot: calc(min(72vw, 18.125rem) + 2.5rem);
+    --laid-out: 0px;
+    --floor: 8.8rem;
+    min-height: 100svh;
+  }
+}
