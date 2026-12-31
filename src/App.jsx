@@ -10,6 +10,7 @@ import GrantHome from './components/GrantHome';
 import Header from './components/Header';
 import MarginRain from './components/MarginRain';
 import Projects from './components/Projects';
+import ImpactVideo from './components/ImpactVideo';
 import Writing from './components/Writing';
 import Book from './components/Book';
 import Footer from './components/Footer';
@@ -35,6 +36,7 @@ function App() {
       <GrantHome />
       <Projects />
       <Writing />
+      <ImpactVideo />
       <Book />
     </>
   );
