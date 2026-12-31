@@ -29,10 +29,7 @@ const EmployerCircle = () => {
           );
         })}
       </svg>
-      <figcaption>
-        One circle per organization named at volunteer sign-up. Companies in the global top 100 by market
-        value, and their subsidiaries, are outlined and drawn larger.
-      </figcaption>
+      <figcaption>Self-affiliated, from the volunteer intake survey.</figcaption>
     </figure>
   );
 };
