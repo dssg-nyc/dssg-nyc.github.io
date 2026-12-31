@@ -25,6 +25,7 @@ function GrantApplication() {
   const heading = useRef(null);
   const beforeEdit = useRef(null);
   const returnToEdit = useRef(null);
+  const body = useRef(null);
   const steps = applicationSteps(answers);
   const index = steps.findIndex(({ id }) => id === screen);
   const step = steps[index];
@@ -33,9 +34,12 @@ function GrantApplication() {
     if (screen === 'review' && returnToEdit.current) {
       const editButton = document.getElementById(`apply-edit-${returnToEdit.current}`);
       returnToEdit.current = null;
-      if (editButton) {
+      if (editButton && body.current) {
         editButton.focus({ preventScroll: true });
-        editButton.scrollIntoView({ block: 'center', behavior: 'instant' });
+        // Scroll the answers, not the page: the form never moves.
+        const list = body.current;
+        list.scrollTop += editButton.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2;
+        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
     }
@@ -114,6 +118,7 @@ function GrantApplication() {
       }
       if (!captcha.current.response) {
         setError('Check the "I\'m not a robot" box before sending.');
+        body.current?.scrollTo({ top: body.current.scrollHeight });
         return;
       }
       setSending(true);
@@ -155,7 +160,6 @@ function GrantApplication() {
   return (
     <main className="apply-draft" id="main-content" data-screen={screen}>
       <Seo title="Apply for the Nonprofit Technology Grant | NYC-DSSG" description="Tell us about your nonprofit and the data or technology problem you want to solve." type="website" name="Data Diplomats for Nonprofits" />
-      <Link to={GRANT_PATH} className="apply-exit">← Back to the grant</Link>
       <div className="apply-shell">
         <aside className="apply-brand" aria-label="Grant details">
           <NeonScene compact />
@@ -168,62 +172,73 @@ function GrantApplication() {
         <div className="apply-panel">
           <header className="apply-panel-top">
             <span>Grant application</span>
+            <Link to={GRANT_PATH} className="apply-exit">← Back to the grant</Link>
           </header>
           {screen === 'intro' ? (
             <section className="apply-content apply-welcome">
-              <p className="apply-kicker">Data Diplomats for Nonprofits</p>
-              <h1 ref={heading} tabIndex={-1}>Grant application</h1>
-              <p>The 48-hour pro bono engagement focuses on one technical problem.</p>
-              <p>Open to U.S. 501(c)(3)s and fiscally sponsored projects.<span className="apply-mobile-grant-terms"> Get up to $5,000 in pro bono services, not cash.</span></p>
-              <button type="button" className="apply-primary" onClick={() => move(steps[0].id)}>Start application <span aria-hidden="true">→</span></button>
-              <p className="apply-muted">One question at a time. You can go back or edit answers before sending.</p>
+              <div className="apply-column">
+                <p className="apply-kicker">Data Diplomats for Nonprofits</p>
+                <h1 ref={heading} tabIndex={-1}>Grant application</h1>
+                <p>The 48-hour pro bono engagement focuses on one technical problem.</p>
+                <p>Open to U.S. 501(c)(3)s and fiscally sponsored projects.<span className="apply-mobile-grant-terms"> Get up to $5,000 in pro bono services, not cash.</span></p>
+                <button type="button" className="apply-primary" onClick={() => move(steps[0].id)}>Start application <span aria-hidden="true">→</span></button>
+                <p className="apply-muted">One question at a time. You can go back or edit answers before sending.</p>
+              </div>
             </section>
           ) : screen === 'complete' ? (
             <section className="apply-content apply-complete">
-              <p className="apply-kicker">Application sent</p>
-              <h1 ref={heading} tabIndex={-1}>Thank you</h1>
-              <p>Your application was sent. We’ll review it and email you about next steps.</p>
-              <p>Questions? Email <a href="mailto:dssgnyc@gmail.com">dssgnyc@gmail.com</a>.</p>
-              <Link className="apply-primary" to={GRANT_PATH}>Back to the grant <span aria-hidden="true">→</span></Link>
+              <div className="apply-column">
+                <p className="apply-kicker">Application sent</p>
+                <h1 ref={heading} tabIndex={-1}>Thank you</h1>
+                <p>Your application was sent. We’ll review it and email you about next steps.</p>
+                <p>Questions? Email <a href="mailto:dssgnyc@gmail.com">dssgnyc@gmail.com</a>.</p>
+                <Link className="apply-primary" to={GRANT_PATH}>Back to the grant <span aria-hidden="true">→</span></Link>
+              </div>
             </section>
           ) : (
             <form className="apply-content" onSubmit={submit} noValidate>
-              <div className="apply-progress">
+              <div className="apply-progress apply-column">
                 <span id="apply-progress-label">{step ? `${step.followUp ? 'Follow-up to question' : 'Question'} ${step.number} of ${questionCount}` : 'All questions complete'}</span>
                 <progress aria-labelledby="apply-progress-label" value={step ? step.number - 1 + Number(step.followUp ?? false) : questionCount} max={questionCount} />
               </div>
-              {step ? (
-                <div className="apply-field" key={step.id}>
-                  <div className="apply-question-type">
-                    <span>{step.number <= 9 ? 'Your organization' : 'Your project'}</span>
-                    <span>{step.optional ? 'Optional' : 'Required'}</span>
+              {/* Only this part scrolls, so the panel and its buttons never move. */}
+              <div className="apply-body" key={screen} ref={body}>
+                {step ? (
+                  <div className="apply-field apply-column">
+                    <div className="apply-question-type">
+                      <span>{step.number <= 9 ? 'Your organization' : 'Your project'}</span>
+                      <span>{step.optional ? 'Optional' : 'Required'}</span>
+                    </div>
+                    <h1 id="apply-question" tabIndex={-1} ref={heading} aria-describedby="apply-progress-label">{step.title}</h1>
+                    {step.help && <p className="apply-help" id="apply-help">{step.help}</p>}
+                    {input}
                   </div>
-                  <h1 id="apply-question" tabIndex={-1} ref={heading} aria-describedby="apply-progress-label">{step.title}</h1>
-                  {step.help && <p className="apply-help" id="apply-help">{step.help}</p>}
-                  {input}
+                ) : (
+                  <div className="apply-review apply-column">
+                    <h1 tabIndex={-1} ref={heading}>Review your answers</h1>
+                    <p>Check your answers before sending. You can edit any answer.</p>
+                    <dl>{steps.map(({ id, title }) => {
+                      const value = answers[id];
+                      return <div className="apply-review-row" key={id}>
+                        <dt>{title}</dt>
+                        <dd>{Array.isArray(value) ? value.join(', ') : (value || 'Not answered')}</dd>
+                        <button type="button" className="apply-edit" id={`apply-edit-${id}`} aria-label={`Edit: ${title}`} onClick={() => edit(id)}>Edit</button>
+                      </div>;
+                    })}</dl>
+                    <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onChange={(response) => { captcha.current.response = response; setError(''); }} onReady={() => { captcha.current.timestamp = Date.now(); }} />
+                  </div>
+                )}
+              </div>
+              <div className="apply-footer">
+                <div className="apply-column">
                   {error && <p className="apply-error" id="apply-error" role="alert">{error}</p>}
+                  <div className="apply-actions">
+                    <button type="button" className="apply-secondary" onClick={back}><span aria-hidden="true">←</span> {editMode ? 'Cancel edit' : 'Back'}</button>
+                    <button type="submit" className="apply-primary" disabled={sending}>
+                      {step ? (editMode ? (step.id === 'deliverables' && answers.deliverables?.includes('Other') && !answers.otherDeliverable?.trim() ? 'Continue' : 'Save answer') : (step.optional && !answers[step.id]?.trim() ? 'Skip for now' : 'Continue')) : (sending ? 'Sending' : 'Send application')} <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </div>
-              ) : (
-                <div className="apply-review">
-                  <h1 tabIndex={-1} ref={heading}>Review your answers</h1>
-                  <p>Check your answers before sending. You can edit any answer.</p>
-                  <dl>{steps.map(({ id, title }) => {
-                    const value = answers[id];
-                    return <div className="apply-review-row" key={id}>
-                      <dt>{title}</dt>
-                      <dd>{Array.isArray(value) ? value.join(', ') : (value || 'Not answered')}</dd>
-                      <button type="button" className="apply-edit" id={`apply-edit-${id}`} aria-label={`Edit: ${title}`} onClick={() => edit(id)}>Edit</button>
-                    </div>;
-                  })}</dl>
-                  <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onChange={(response) => { captcha.current.response = response; setError(''); }} onReady={() => { captcha.current.timestamp = Date.now(); }} />
-                  {error && <p className="apply-error" role="alert">{error}</p>}
-                </div>
-              )}
-              <div className="apply-actions">
-                <button type="button" className="apply-secondary" onClick={back}><span aria-hidden="true">←</span> {editMode ? 'Cancel edit' : 'Back'}</button>
-                <button type="submit" className="apply-primary" disabled={sending}>
-                  {step ? (editMode ? (step.id === 'deliverables' && answers.deliverables?.includes('Other') && !answers.otherDeliverable?.trim() ? 'Continue' : 'Save answer') : (step.optional && !answers[step.id]?.trim() ? 'Skip for now' : 'Continue')) : (sending ? 'Sending' : 'Send application')} <span aria-hidden="true">→</span>
-                </button>
               </div>
             </form>
           )}
