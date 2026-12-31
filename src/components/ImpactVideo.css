@@ -1,0 +1,12 @@
+.impact-video {
+  padding: var(--space-2xl, 3rem) var(--space-lg, 1.5rem);
+}
+
+.impact-video video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
