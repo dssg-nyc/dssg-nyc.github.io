@@ -53,6 +53,25 @@ const Book = () => {
   const infoRef = useRef(null);
   const [height, setHeight] = useState('700px');
   const calendlyUrl = siteProperties.calendlyUrl;
+  const widgetRef = useRef(null);
+  const [nearWidget, setNearWidget] = useState(false);
+
+  // The booking calendar is several megabytes and sits far down the home page,
+  // so it loads only when the reader gets close to it.
+  useEffect(() => {
+    if (!window.IntersectionObserver || !widgetRef.current) {
+      setNearWidget(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearWidget(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '1200px' });
+    observer.observe(widgetRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const updateHeight = () => {
@@ -115,16 +134,20 @@ const Book = () => {
             </div>
 
             <div className="calendly-container">
-              <div className="calendly-wrapper">
-                <InlineWidget
-                  url={calendlyUrl}
-                  styles={{
-                    width: '100%',
-                    height,
-                    borderRadius: '12px',
-                    overflow: 'hidden'
-                  }}
-                />
+              <div className="calendly-wrapper" ref={widgetRef}>
+                {nearWidget ? (
+                  <InlineWidget
+                    url={calendlyUrl}
+                    styles={{
+                      width: '100%',
+                      height,
+                      borderRadius: '12px',
+                      overflow: 'hidden'
+                    }}
+                  />
+                ) : (
+                  <div style={{ width: '100%', height }} />
+                )}
               </div>
             </div>
           </div>
