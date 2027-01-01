@@ -1,20 +1,46 @@
-import data from '../data/employers.json';
+import { useEffect, useRef, useState } from 'react';
 import './EmployerCircle.css';
 
 /* One circle per organization named at volunteer sign-up. Companies in the global
    top 100 by market value (31 Dec 2026), and their subsidiaries, are outlined
    and drawn larger. */
+// The logos are inlined in employers.json (about 400 kB), so it is fetched only when the
+// reader gets close to the circle. RADIUS matches data.radius and holds its space until then.
+const RADIUS = 294.6;
+
 const EmployerCircle = () => {
-  const R = data.radius;
+  const ref = useRef(null);
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const load = () => import('../data/employers.json')
+      .then((module) => { if (active) setData(module.default); })
+      .catch(() => {});
+    if (!('IntersectionObserver' in window)) {
+      load();
+      return () => { active = false; };
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: '1200px 0px' });
+    observer.observe(ref.current);
+    return () => { active = false; observer.disconnect(); };
+  }, []);
+
+  const R = data?.radius ?? RADIUS;
+  const items = data?.items ?? [];
   return (
-    <figure className="employer-circle">
+    <figure className="employer-circle" ref={ref}>
       <h2 className="display-heading">Our volunteers are from these organizations</h2>
       <p className="employer-circle-sub">
         They range from global tech giants and banks to city agencies, hospitals and universities.
       </p>
-      <svg viewBox={`${-R - 2} ${-R - 2} ${2 * R + 4} ${2 * R + 4}`} role="img" aria-label={`Volunteer organizations, including ${data.items.filter((i) => i.top).map((i) => i.name).join(', ')}`}>
+      <svg viewBox={`${-R - 2} ${-R - 2} ${2 * R + 4} ${2 * R + 4}`} role="img" aria-label={`Volunteer organizations, including ${items.filter((i) => i.top).map((i) => i.name).join(', ')}`}>
         <circle className="employer-boundary" r={R} />
-        {data.items.map((item) => {
+        {items.map((item) => {
           const side = item.r * 1.35;
           return (
             <g key={item.name} className={item.top ? 'employer is-top' : 'employer'}>
